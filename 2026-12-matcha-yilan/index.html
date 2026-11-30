@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matcha Mountain Day</title>
+</head>
+<body>
+<nav style="padding:10px max(16px,env(safe-area-inset-left,0px)) 0;font:600 14px system-ui,sans-serif"><a href="../" style="color:inherit">&larr; All plans</a></nav>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: one column; header + controls, summary tiles, timeline beside elevation/navigation, then cost, packing, safety */
+:root{
+  --bg:#f2f4ef; --surface:#ffffff; --ink:#1b2419; --muted:#5d6a5a; --line:#d7ddd2;
+  --matcha:#4f7a28; --matcha-soft:#e3edd6; --transit:#2c6a8f; --transit-soft:#dde9f1;
+  --warn:#a5600d; --warn-soft:#f6e8d5; --bad:#a83232; --bad-soft:#f5dfdf; --profile:#cfe0bb;
+  --f:"Be Vietnam Pro", system-ui, "PingFang TC", "Noto Sans TC", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121711; --surface:#1a2119; --ink:#e5ece1; --muted:#9daa98; --line:#2c3629;
+  --matcha:#9ccc6b; --matcha-soft:#26341c; --transit:#7db6da; --transit-soft:#1a2c38;
+  --warn:#e6a85a; --warn-soft:#3a2c18; --bad:#ec8c8c; --bad-soft:#3d2222; --profile:#2f4224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121711; --surface:#1a2119; --ink:#e5ece1; --muted:#9daa98; --line:#2c3629;
+  --matcha:#9ccc6b; --matcha-soft:#26341c; --transit:#7db6da; --transit-soft:#1a2c38;
+  --warn:#e6a85a; --warn-soft:#3a2c18; --bad:#ec8c8c; --bad-soft:#3d2222; --profile:#2f4224; color-scheme:dark}
+html:not([data-lang="vi"]) .vi{display:none}
+html[data-lang="vi"] .en{display:none}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.5;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(24px,4.5vw,32px);font-weight:800;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:15px;font-weight:700;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--transit)}
+.muted{color:var(--muted)}
+.han{color:var(--muted);font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--matcha);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.top .lead{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{background:var(--matcha-soft);border-color:transparent;color:var(--matcha)}
+.chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.lang button{border:0;background:var(--surface);padding:4px 12px;font-size:13px;font-weight:600}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ctl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctl input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ctl input[type=number]{width:52px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--bg);padding:4px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--matcha);color:var(--surface);font-weight:600}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.reset{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 10px;font-size:13px}
+.reset:hover{border-color:var(--matcha)}
+
+.sum{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:820px){.sum{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:460px){.sum{grid-template-columns:repeat(2,1fr)}}
+.sum > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
+.sum .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sum .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.sum .s{font-size:12px;color:var(--muted)}
+.sum .hl{background:var(--matcha);border-color:var(--matcha);color:var(--surface)}
+.sum .hl .k,.sum .hl .s{color:var(--surface);opacity:.85}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:8px 14px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--matcha)}
+.tabpane{display:flex;flex-direction:column;gap:16px}
+.ttgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:820px){.ttgrid{grid-template-columns:1fr}}
+.ttgrid .step{font-size:11px;font-weight:800;color:var(--matcha);letter-spacing:.06em;text-transform:uppercase}
+tr.on td{background:var(--matcha-soft);font-weight:700}
+tr.on td:first-child{box-shadow:inset 3px 0 0 var(--matcha)}
+.yours{font-size:10.5px;font-weight:800;background:var(--matcha);color:var(--surface);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.warns{display:flex;flex-direction:column;gap:6px}
+.warns p{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px}
+.warns p.bad{background:var(--bad-soft);color:var(--bad)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel .hint{font-size:12px;color:var(--muted)}
+
+.tl{display:flex;flex-direction:column}
+.st{display:grid;grid-template-columns:58px 26px 1fr;gap:0 8px;align-items:stretch}
+.st .t{font-weight:700;font-variant-numeric:tabular-nums;padding-top:6px;text-align:right}
+.st .t small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.st .rail{display:flex;flex-direction:column;align-items:center}
+.st .dot{width:12px;height:12px;border-radius:50%;margin-top:10px;background:var(--muted);flex:none}
+.st .ln{width:2px;flex:1;background:var(--line);margin-top:2px}
+.st:last-child .ln{display:none}
+.st .body{padding:4px 0 12px;min-width:0}
+.st .ttl{font-weight:600}
+.st .nt{font-size:12.5px;color:var(--muted)}
+.st .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:0 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.k-hike .dot{background:var(--matcha)} .k-hike .tag{background:var(--matcha-soft);color:var(--matcha)}
+.k-ride .dot{background:var(--transit)} .k-ride .tag{background:var(--transit-soft);color:var(--transit)}
+.k-rest .dot{background:var(--warn)} .k-rest .tag{background:var(--warn-soft);color:var(--warn)}
+.k-top .dot{background:var(--matcha);box-shadow:0 0 0 4px var(--matcha-soft)} .k-top .tag{background:var(--matcha);color:var(--surface)}
+.k-meet .dot{background:var(--ink)} .k-meet .tag{background:var(--ink);color:var(--bg)}
+
+.prof{overflow-x:auto}
+.prof svg{display:block;width:100%;min-width:480px;height:auto}
+.prof text{font-family:var(--f);font-size:11px;fill:var(--muted)}
+.prof .lbl{fill:var(--ink);font-weight:600}
+.prof .tm{fill:var(--matcha);font-weight:700}
+
+.links{display:flex;flex-direction:column;gap:6px}
+.lk{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.lk:first-child{border-top:0}
+.lk .nm{font-weight:600;min-width:0}
+.lk .nm .han{font-size:12.5px;display:block}
+.lk a{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:3px 9px;white-space:nowrap}
+.lk a:hover{border-color:var(--transit)}
+.sub-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:800;font-size:15px}
+.tblwrap{overflow-x:auto}
+
+.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.pack{grid-template-columns:1fr}}
+.pack ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pack label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.pack input{margin-top:3px;accent-color:var(--matcha);flex:none}
+.pack input:checked + span{color:var(--muted);text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.foot{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion: no-preference){.st,.sum div{transition:background .2s}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="lead">
+      <h1><span class="en">Matcha Mountain + Luodong Night Market</span><span class="vi">Núi Matcha (Matcha Mountain) + chợ đêm La Đông (Luodong)</span> <span class="han">抹茶山 · 羅東夜市</span></h1>
+      <p class="muted"><span class="en">Saturday 5 Dec 2026 · day trip from Taipei · easy route: Wufengqi car park → Holy Mother Lodge (聖母山莊) and back. Final plan: meet at Taipei Main Station, MRT to Taipei City Hall, Capital bus at 07:00, taxi to the trailhead and back, Kamalan bus home. About NT$420 each. Change any option below and the times and costs update.</span><span class="vi">Thứ 7, 5/12/2026 · đi về trong ngày từ Đài Bắc · tuyến dễ: bãi xe Wufengqi → Holy Mother Lodge (聖母山莊) rồi quay lại. Plan đã chốt: gặp ở ga Taipei Main, đi MRT tới Taipei City Hall, bus Capital 07:00, taxi lên và xuống chân núi, bus Kamalan về. Khoảng NT$420/người. Đổi lựa chọn bên dưới, giờ và chi phí tự tính lại.</span></p>
+      <div class="chips">
+        <span class="chip ok"><span class="en">Trail open (checked 24 Nov)</span><span class="vi">Trail đang mở (kiểm tra 24/11)</span></span>
+        <span class="chip ok"><span class="en">No permit needed</span><span class="vi">Không cần giấy phép</span></span>
+        <span class="chip"><span class="en">Sunrise 06:23 · sunset 17:03</span><span class="vi">Mặt trời mọc 06:23 · lặn 17:03</span></span>
+        <span class="chip warn"><span class="en">Re-check status Thu 3 – Fri 4 Dec</span><span class="vi">Kiểm tra lại trạng thái thứ 5–6 (3–4/12)</span></span>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-vi" type="button" aria-pressed="false">VI</button>
+    </div>
+  </header>
+
+  <section class="bar" aria-label="Options">
+    <span class="ctl"><span class="en">People</span><span class="vi">Số người</span> <input id="n" type="number" min="1" max="20" value="4"></span>
+    <span class="ctl"><span class="en">Pace</span><span class="vi">Nhịp đi</span> <span class="seg" id="pace"></span></span>
+    <span class="ctl"><span class="en">Taipei → Jiaoxi</span><span class="vi">Đài Bắc → Tiêu Khê (Jiaoxi)</span> <span class="seg" id="go"></span></span>
+    <span class="ctl"><span class="en">Leave Taipei</span><span class="vi">Rời Đài Bắc</span> <input id="dep" type="time" value="07:00"></span>
+    <span class="ctl"><span class="en">Jiaoxi ↔ trailhead</span><span class="vi">Jiaoxi ↔ chân núi</span> <span class="seg" id="th"></span></span>
+    <span class="ctl"><label><input id="bath" type="checkbox" checked> <span class="en">Foot bath stop</span><span class="vi">Ghé ngâm chân</span></label></span>
+    <span class="ctl"><span class="en">Leave night market</span><span class="vi">Rời chợ đêm</span> <input id="leave" type="time" value="20:15"></span>
+    <span class="ctl"><span class="en">Back to Taipei</span><span class="vi">Về Đài Bắc</span> <span class="seg" id="ret"></span></span>
+    <span class="ctl"><span class="en">Kamalan seats</span><span class="vi">Ghế bus Kamalan</span> <span class="seg" id="seat"></span></span>
+    <span class="presets"><button class="reset" id="reset" type="button"><span class="en">Final plan</span><span class="vi">Plan đã chốt</span></button><button class="reset" id="budget" type="button"><span class="en">Comfort: taxi + express train</span><span class="vi">Thoải mái: taxi + tàu nhanh</span></button></span>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button id="tabbtn-plan" type="button" role="tab" aria-selected="true" aria-controls="tab-plan"><span class="en">Plan</span><span class="vi">Lịch trình</span></button>
+    <button id="tabbtn-times" type="button" role="tab" aria-selected="false" aria-controls="tab-times"><span class="en">Departure times</span><span class="vi">Giờ xe chạy</span></button>
+  </nav>
+
+  <div class="tabpane" id="tab-plan" role="tabpanel">
+  <section class="sum" id="sum" aria-live="polite"></section>
+  <section class="warns" id="warns"></section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="panel">
+        <h2><span class="en">Timeline</span><span class="vi">Lịch trình theo giờ</span></h2>
+        <div class="tl" id="tl"></div>
+        <p class="hint"><span class="en">Train and 綠11-A bus times are real timetables; TRA times are from a weekday snapshot, so confirm Saturday times in the TRA app. Kamalan/Capital buses run every 10–20 min, so just catch the one nearest your time.</span><span class="vi">Giờ tàu và bus 綠11-A lấy theo bảng giờ thật; giờ tàu TRA là bản ngày thường, nhớ kiểm tra lại giờ thứ 7 trên app TRA. Bus Kamalan/Capital chạy 10–20 phút một chuyến, cứ bắt chuyến gần giờ nhất.</span></p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="panel">
+        <h2><span class="en">Trail profile</span><span class="vi">Mặt cắt độ cao</span></h2>
+        <div class="prof"><svg id="prof" viewBox="0 0 640 250" role="img" aria-label="Elevation profile of the route"></svg></div>
+        <p class="hint"><span class="en">Approximate, from 30 m terrain data. The first 4 km is a gentle paved/gravel road; the real climb is the last 1.6 km of steps (about 450 m up). Green times = planned arrival on the way up.</span><span class="vi">Ước tính từ dữ liệu địa hình 30 m. 4 km đầu là đường nhựa/sỏi thoai thoải; đoạn leo thật là 1,6 km bậc thang cuối (lên khoảng 450 m). Giờ màu xanh = giờ dự kiến tới khi đi lên.</span></p>
+      </section>
+
+      <section class="panel">
+        <h2><span class="en">Navigation: GPS &amp; Google Maps</span><span class="vi">Dẫn đường: GPS &amp; Google Maps</span></h2>
+        <p class="hint"><span class="en">The trail is signposted with km markers and very busy on weekends (1,000+ hikers), so getting lost is unlikely. Google Maps covers all the transport legs; for the trail itself, load the official KML or a GPX into Hikingbook or 健行筆記 and download the offline map the night before. Signal is fair to good on most of the route.</span><span class="vi">Trail có cột mốc km và rất đông vào cuối tuần (hơn 1.000 người), khó lạc. Google Maps đủ cho các chặng xe; riêng trail thì tải file KML chính thức hoặc GPX vào app Hikingbook / 健行筆記 và tải bản đồ offline từ tối hôm trước. Sóng điện thoại khá tốt trên hầu hết tuyến.</span></p>
+        <div class="sub-h"><span class="en">Trail GPS</span><span class="vi">GPS trail</span></div>
+        <div class="links" id="gps"></div>
+        <div class="sub-h"><span class="en">Google Maps directions</span><span class="vi">Chỉ đường Google Maps</span></div>
+        <div class="links" id="dirs"></div>
+        <div class="sub-h"><span class="en">Places (tap to open pin)</span><span class="vi">Địa điểm (bấm để mở ghim)</span></div>
+        <div class="links" id="places"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="two">
+    <section class="panel">
+      <h2><span class="en">Cost per person</span><span class="vi">Chi phí mỗi người</span></h2>
+      <div class="tblwrap"><table id="cost"></table></div>
+      <p class="hint"><span class="en">Not included: lunch rice balls (Nguyen buys for the group, about NT$40–60 each at 7-Eleven) and night-market dinner (about NT$200–350). Taxi fares are split across the group, 4 per car.</span><span class="vi">Chưa tính: cơm nắm trưa (Nguyen mua cho cả nhóm, khoảng NT$40–60/cái ở 7-Eleven) và ăn tối ở chợ đêm (khoảng NT$200–350). Tiền taxi chia đều cả nhóm, 4 người/xe.</span></p>
+    </section>
+    <section class="panel">
+      <h2><span class="en">Ways to get there</span><span class="vi">Các cách đi</span></h2>
+      <div class="tblwrap"><table id="modes"></table></div>
+      <p class="hint"><span class="en">Final plan: Capital 1572 at 07:00 from Taipei City Hall, taxi between Jiaoxi and the trailhead (one car for 4, about NT$200 each way), Kamalan 4-across seats home to Taipei Bus Station next to Taipei Main. About NT$420 each. Cheapest fallback: Kamalan at 06:15 from Taipei Bus Station + 綠11-A bus, about NT$310. A chartered 9-seat van would be NT$1,450–2,000 each.</span><span class="vi">Plan đã chốt: bus Capital 1572 lúc 07:00 từ Taipei City Hall, taxi giữa Jiaoxi và chân núi (1 xe cho 4 người, khoảng NT$200/lượt), bus Kamalan ghế 4 hàng về Taipei Bus Station cạnh ga Taipei Main. Khoảng NT$420/người. Rẻ nhất: bus Kamalan 06:15 từ Taipei Bus Station + bus 綠11-A, khoảng NT$310. Thuê xe 9 chỗ sẽ tốn NT$1.450–2.000/người.</span></p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2><span class="en">Packing list</span><span class="vi">Đồ cần chuẩn bị</span></h2>
+    <p class="hint"><span class="en">Sunny forecast, but the top is about 11–16 °C and windy in December, 5–6 °C cooler than Jiaoxi. Ticks are saved on this phone only.</span><span class="vi">Dự báo nắng, nhưng tháng 12 trên đỉnh chỉ khoảng 11–16 °C và có gió, lạnh hơn dưới Jiaoxi 5–6 °C. Dấu tick chỉ lưu trên điện thoại này.</span></p>
+    <div class="pack" id="pack"></div>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <h2><span class="en">Rules on the day</span><span class="vi">Quy tắc trong ngày</span></h2>
+      <ul class="plain" id="rules"></ul>
+    </section>
+    <section class="panel">
+      <h2><span class="en">Before you go</span><span class="vi">Việc cần làm trước</span></h2>
+      <ul class="plain" id="todo"></ul>
+    </section>
+  </div>
+
+  </div>
+
+  <div class="tabpane" id="tab-times" role="tabpanel" hidden>
+    <p class="hint"><span class="en">Every bus and train for the day, in trip order. Highlighted rows are the ones in your current plan; they follow the options above. TRA times come from a weekday snapshot, so confirm Saturday times in the TRA app; Kamalan's official Saturday timetable could not be confirmed, but buses run every 15–20 min.</span><span class="vi">Tất cả bus và tàu trong ngày, theo thứ tự chuyến đi. Dòng tô màu là chuyến trong plan hiện tại, tự đổi theo lựa chọn ở trên. Giờ tàu TRA lấy theo bảng ngày thường, nhớ kiểm tra giờ thứ 7 trên app TRA; chưa xác minh được bảng giờ thứ 7 chính thức của Kamalan, nhưng bus chạy 15–20 phút một chuyến.</span></p>
+    <div class="ttgrid" id="ttgrid"></div>
+    <p class="hint"><span class="en">Live times:</span><span class="vi">Giờ thực tế:</span>
+      <a href="https://www.kamalan.com.tw/rline/intro?id=1&amp;office=16" target="_blank" rel="noopener">Kamalan 1915</a> ·
+      <a href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0001" target="_blank" rel="noopener">綠11-A</a> ·
+      <a href="https://timetables.tw/routes/7210/7160" target="_blank" rel="noopener">TRA Jiaoxi → Luodong</a> ·
+      <a href="https://timetables.tw/routes/7160/1000" target="_blank" rel="noopener">TRA Luodong → Taipei</a></p>
+  </div>
+
+  <footer class="foot">
+    <p><span class="en">Sources (checked 30 Nov 2026):</span><span class="vi">Nguồn (kiểm tra 30/11/2026):</span>
+      <a href="https://recreation.forest.gov.tw/EN/Trail/RT?tr_id=009" target="_blank" rel="noopener">Forestry Agency trail page</a> ·
+      <a href="https://picnicstory.tw/matcha-mountain-trail-closure-yilan/" target="_blank" rel="noopener">picnicstory (status 24 Nov)</a> ·
+      <a href="https://kafu.tw/yilan-highway-bus/" target="_blank" rel="noopener">Yilan bus fares</a> ·
+      <a href="https://timetables.tw/routes/1000/7210" target="_blank" rel="noopener">TRA timetables</a> ·
+      <a href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0001" target="_blank" rel="noopener">綠11-A timetable</a> ·
+      <a href="https://www.linego.me/news/306" target="_blank" rel="noopener">Yilan taxi fares</a></p>
+    <p><span class="en">Not confirmed: Kamalan's Saturday timetable, Saturday TRA times, whether the lodge toilet has reopened. Times are estimates; the trail map is a sketch, not a real map.</span><span class="vi">Chưa xác minh: bảng giờ Kamalan thứ 7, giờ tàu TRA thứ 7, toilet ở lodge đã mở lại chưa. Giờ giấc là ước tính; mặt cắt chỉ là sơ đồ, không thay bản đồ thật.</span></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang = LS.get('mm-lang')==='vi' ? 'vi' : 'en';
+const L = x => (x && typeof x==='object') ? (x[lang] ?? x.en) : x;
+const pad = n => String(n).padStart(2,'0');
+const toM = s => { const [h,m]=s.split(':').map(Number); return h*60+m; };
+const hm = m => { m=Math.round(m); const d=Math.floor(m/1440); m-=d*1440; return pad(Math.floor(m/60))+':'+pad(m%60); };
+const nt = n => 'NT$'+Math.round(n).toLocaleString('en-US');
+const gm = q => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gd = (o,d,mode) => 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+mode;
+
+/* ---------- data (see research.md) ---------- */
+const P = {
+  tbs:{en:'Taipei Bus Station',vi:'Bến xe Taipei Bus Station',han:'台北轉運站',q:'台北轉運站'},
+  tch:{en:'Taipei City Hall Bus Station',vi:'Bến xe Taipei City Hall',han:'市府轉運站',q:'市府轉運站'},
+  tms:{en:'Taipei Main Station',vi:'Ga Taipei Main Station',han:'台北車站',q:'台北車站'},
+  jxb:{en:'Jiaoxi Bus Transfer Station',vi:'Bến xe Jiaoxi',han:'礁溪轉運站',q:'24.83116,121.77754'},
+  jxs:{en:'Jiaoxi Station',vi:'Ga Jiaoxi',han:'礁溪車站',q:'24.82698,121.77533'},
+  cp:{en:'Wufengqi car park (start)',vi:'Bãi xe Wufengqi (điểm bắt đầu)',han:'五峰旗風景區停車場',q:'24.82973,121.75249'},
+  sm:{en:'Holy Mother Shrine',vi:'Holy Mother Shrine (nhà thờ)',han:'聖母朝聖地',q:'24.83310,121.74510'},
+  tt:{en:'Tongtian Bridge (trail 0K)',vi:'Cầu Tongtian (mốc 0K của trail)',han:'通天橋',q:'24.84711,121.73498'},
+  top:{en:'Holy Mother Lodge · Matcha viewpoint',vi:'Holy Mother Lodge · điểm ngắm Matcha',han:'聖母山莊',q:'24.85539,121.73052'},
+  bath:{en:'Tangweigou foot bath (free)',vi:'Tangweigou ngâm chân (miễn phí)',han:'湯圍溝溫泉公園',q:'24.82791,121.77042'},
+  lds:{en:'Luodong Station',vi:'Ga Luodong',han:'羅東車站',q:'24.67818,121.77436'},
+  ldb:{en:'Luodong Bus Transfer Station',vi:'Bến xe Luodong',han:'羅東轉運站',q:'24.67722,121.77886'},
+  nm:{en:'Luodong Night Market',vi:'Chợ đêm Luodong',han:'羅東夜市',q:'24.67661,121.76962'}
+};
+const PN = k => L(P[k])+' '+P[k].han;
+
+const GO = {
+  kamalan:{lbl:{en:'Kamalan bus 1915',vi:'Bus Kamalan 1915'},from:'tbs',to:'jxb',ride:75,fare:115,
+    note:{en:'Kamalan 1915 (葛瑪蘭), every ~15–20 min, NT$115 (3-across seats) or NT$94 (4-across). Tap EasyCard at the counter for a seat. ~65 min without traffic, planned 75.',vi:'Kamalan 1915 (葛瑪蘭), ~15–20 phút/chuyến, NT$115 (ghế 3 hàng) hoặc NT$94 (ghế 4 hàng). Quẹt EasyCard ở quầy để lấy ghế. ~65 phút nếu không kẹt, tính 75.'}},
+  capital:{lbl:{en:'Capital bus 1572',vi:'Bus Capital 1572'},from:'tch',to:'jxb',ride:75,fare:103,
+    note:{en:'Capital 1572 (首都), every 10–20 min from 06:10, NT$103, tap EasyCard when boarding. ~60 min without traffic, planned 75.',vi:'Capital 1572 (首都), 10–20 phút/chuyến từ 06:10, NT$103, quẹt EasyCard khi lên xe. ~60 phút nếu không kẹt, tính 75.'}},
+  train:{lbl:{en:'TRA train',vi:'Tàu TRA'},from:'tms',to:'jxs'}
+};
+const TRAIN_TO = [['05:26','07:34','區間 4128',181],['06:09','08:19','區間 4138',181],['06:25','07:55','區間快 4006',181],['07:24','09:10','自強 272',281],['07:34','09:43','區間 4148',181],['08:33','10:07','區間快 4022',181]];
+const G11_OUT = ['07:50','08:30','09:15','10:00','10:45','11:35','13:30','14:05','15:00','15:40','16:35','18:05','18:35','19:35'];
+const G11_BACK = ['08:45','09:30','10:15','11:00','11:45','12:35','14:30','15:05','16:00','16:40','17:35','19:05','19:35','20:25'];
+const JX_LD = ['14:26','14:39','15:04','15:53','16:27','16:43','17:00','17:36','17:45','18:24'];
+const LD_TPE = [['19:14','20:43','自強3000 285',332],['19:41','21:19','普悠瑪 235',332],['20:06','21:34','自強3000 439',332],['20:54','22:52','區間快 4037',214],['21:38','23:07','自強3000 445',332],['22:30','24:08','區間快 4041',214],['22:52','24:15','普悠瑪 447',332]];
+
+const TH = {taxi:{en:'Taxi',vi:'Taxi'}, bus:{en:'Bus 綠11-A',vi:'Bus 綠11-A'}, walk:{en:'Walk',vi:'Đi bộ'}};
+const PACE = {relaxed:{en:'Relaxed',vi:'Thong thả'}, normal:{en:'Normal',vi:'Bình thường'}};
+const SEAT = {'3':{en:'3-across',vi:'3 ghế/hàng'}, '4':{en:'4-across (cheaper)',vi:'4 ghế/hàng (rẻ hơn)'}};
+const RET = {train:{en:'Train',vi:'Tàu'}, bus:{en:'Kamalan bus',vi:'Bus Kamalan'}};
+// hike legs: [key, minutes relaxed, minutes normal]
+const HIKE = {
+  toShrine:[20,15], shrineBreak:[10,10], toBridge:[75,60], bridgeBreak:[10,10], toTop:[115,85], top:[60,45], downBridge:[85,65], downCar:[80,65]
+};
+const DEF = {n:4, pace:'relaxed', go:'capital', dep:'07:00', th:'taxi', bath:true, leave:'20:15', ret:'bus', seat:'4'};
+const COMFORT = {n:4, pace:'relaxed', go:'kamalan', dep:'06:45', th:'taxi', bath:true, leave:'19:45', ret:'train', seat:'3'};
+let S = Object.assign({}, DEF);
+try { const s = JSON.parse(LS.get('mm-state-v4')||'null'); if (s) S = Object.assign({}, DEF, s); } catch(e){}
+
+/* ---------- compute ---------- */
+function nextIn(list, t, offset){ offset = offset||0; for (const x of list){ const m = toM(Array.isArray(x)?x[0]:x)+offset; if (m >= t) return {m, x}; } return null; }
+
+function compute(S){
+  const steps=[], warns=[], cost=[], used={}; const n=Math.max(1,S.n|0); const cars=Math.ceil(n/4);
+  const h = k => HIKE[k][S.pace==='relaxed'?0:1];
+  const add = (t,kind,tag,title,note,t2) => steps.push({t,kind,tag,title,note,t2});
+  let t = toM(S.dep), arrJx, atStation;
+  const TAG = {meet:{en:'Meet',vi:'Tập trung'},ride:{en:'Ride',vi:'Di chuyển'},hike:{en:'Hike',vi:'Leo'},rest:{en:'Break',vi:'Nghỉ'},top:{en:'Top',vi:'Đỉnh'},food:{en:'Food',vi:'Ăn'}};
+
+  // 1. Taipei -> Jiaoxi
+  if (S.go==='train'){
+    const r = nextIn(TRAIN_TO, t);
+    if (!r){ warns.push({bad:1,m:{en:'No morning train after that time in the list. Pick an earlier time.',vi:'Không còn tàu sáng sau giờ đó. Chọn giờ sớm hơn.'}}); return {steps,warns,cost,sum:null}; }
+    const [d,a,name,fare] = r.x; t = toM(d); used.trainTo = d;
+    add(t-20,'k-meet',TAG.meet,{en:'Meet at '+PN('tms')+', TRA ticket gates',vi:'Tập trung ở '+PN('tms')+', cửa soát vé TRA'},{en:'Buy rice balls + water at 7-Eleven in the station. Tap EasyCard for local trains; express needs a seat ticket (book in the TRA app).',vi:'Mua cơm nắm + nước ở 7-Eleven trong ga. Tàu chậm quẹt EasyCard; tàu nhanh cần vé có ghế (đặt trên app TRA).'});
+    add(t,'k-ride',TAG.ride,{en:'Train '+name+' → '+PN('jxs'),vi:'Tàu '+name+' → '+PN('jxs')},{en:'NT$'+fare+'. Arrives '+a+'.',vi:'NT$'+fare+'. Tới lúc '+a+'.'},toM(a));
+    t = toM(a); atStation = true; cost.push([{en:'Train Taipei → Jiaoxi',vi:'Tàu Đài Bắc → Jiaoxi'},fare]);
+  } else {
+    const g = GO[S.go];
+    if (S.go==='capital'){
+      add(t-30,'k-meet',TAG.meet,{en:'Meet at '+PN('tms'),vi:'Tập trung ở '+PN('tms')},{en:'Nguyen buys rice balls at 7-Eleven in the station. Everyone: water, EasyCard topped up.',vi:'Nguyen mua cơm nắm ở 7-Eleven trong ga. Mọi người: nước, EasyCard nạp đủ tiền.'});
+      add(t-25,'k-ride',TAG.ride,{en:'MRT Bannan line (blue) → Taipei City Hall',vi:'MRT tuyến Bannan (xanh dương) → Taipei City Hall'},{en:'5 stops, ~10 min, about NT$20. Follow the signs to '+PN('tch')+', connected to the MRT station.',vi:'5 trạm, ~10 phút, khoảng NT$20. Đi theo biển chỉ dẫn tới '+PN('tch')+', nối thẳng với ga MRT.'},t-10);
+      cost.push([{en:'MRT Taipei Main → City Hall',vi:'MRT Taipei Main → City Hall'},20]);
+    } else {
+      add(t-20,'k-meet',TAG.meet,{en:'Meet at '+PN('tms'),vi:'Tập trung ở '+PN('tms')},{en:'Then walk 5 min to '+PN('tbs')+' next door, Kamalan counter. Nguyen buys rice balls at 7-Eleven in the station. Everyone: water, EasyCard topped up.',vi:'Rồi đi bộ 5 phút sang '+PN('tbs')+' ngay cạnh, quầy Kamalan. Nguyen mua cơm nắm ở 7-Eleven trong ga. Mọi người: nước, EasyCard nạp đủ tiền.'});
+    }
+    used.go = S.dep;
+    add(t,'k-ride',TAG.ride,{en:L(g.lbl)+' → '+PN(g.to),vi:L(g.lbl)+' → '+PN(g.to)},g.note,t+g.ride);
+    t += g.ride; atStation = false; cost.push([{en:L(g.lbl)+' Taipei → Jiaoxi',vi:L(g.lbl)+' Đài Bắc → Jiaoxi'},(S.go==='kamalan'&&S.seat==='4')?94:g.fare]);
+  }
+  arrJx = t;
+
+  // 2. Jiaoxi -> car park
+  if (S.th==='taxi'){
+    add(t,'k-ride',TAG.ride,{en:'Taxi to '+PN('cp'),vi:'Taxi tới '+PN('cp')},{en:'~10 min, about NT$200 per car ('+cars+' car'+(cars>1?'s':'')+'). Ask the driver for his card or LINE so you can book the ride back.',vi:'~10 phút, khoảng NT$200/xe ('+cars+' xe). Xin danh thiếp hoặc LINE tài xế để hẹn xe đón về.'},t+20);
+    t += 20; cost.push([{en:'Taxi Jiaoxi → trailhead (split)',vi:'Taxi Jiaoxi → chân núi (chia)'},200*cars/n]);
+  } else if (S.th==='bus'){
+    const r = nextIn(G11_OUT, t+5, atStation?0:5); if (r) used.g11out = r.x;
+    if (!r){ warns.push({bad:1,m:{en:'No 綠11-A bus at that time.',vi:'Không có bus 綠11-A giờ đó.'}}); return {steps,warns,cost,sum:null}; }
+    add(r.m,'k-ride',TAG.ride,{en:'Bus 綠11-A → 五峰旗 stop',vi:'Bus 綠11-A → trạm 五峰旗'},{en:'Board at '+(atStation?PN('jxs'):PN('jxb'))+'. NT$15 with EasyCard. Then 5 min walk to the car park.',vi:'Lên xe ở '+(atStation?PN('jxs'):PN('jxb'))+'. NT$15 quẹt EasyCard. Sau đó đi bộ 5 phút tới bãi xe.'},r.m+18);
+    t = r.m+18; cost.push([{en:'Bus 綠11-A to trailhead',vi:'Bus 綠11-A tới chân núi'},15]);
+  } else {
+    const w = S.pace==='relaxed'?50:40;
+    add(t,'k-hike',TAG.hike,{en:'Walk to '+PN('cp'),vi:'Đi bộ tới '+PN('cp')},{en:'About 3 km, flat, through town.',vi:'Khoảng 3 km, đường bằng, qua thị trấn.'},t+w);
+    t += w;
+  }
+
+  // 3. Hike
+  add(t,'k-rest',TAG.rest,{en:'Toilet & stretch at the car park',vi:'Đi vệ sinh & khởi động ở bãi xe'},{en:'Last chance to buy drinks from the vendors at the entrance.',vi:'Chỗ cuối cùng mua nước ở các quầy gần cổng.'},t+10);
+  t += 10; const start = t;
+  add(t,'k-hike',TAG.hike,{en:'Start → '+PN('sm'),vi:'Bắt đầu → '+PN('sm')},{en:'0.6 km past Wufengqi Falls. Cars stop here; toilets and water tap.',vi:'0,6 km, đi ngang thác Wufengqi. Xe chỉ được tới đây; có toilet và vòi nước.'},t+h('toShrine'));
+  t += h('toShrine'); const tShrine=t; t += h('shrineBreak');
+  add(t,'k-hike',TAG.hike,{en:'Road climb → '+PN('tt'),vi:'Đường dốc nhẹ → '+PN('tt')},{en:'About 3.6 km of gentle paved/gravel road, +300 m. Walk at the slowest person\'s pace.',vi:'Khoảng 3,6 km đường nhựa/sỏi dốc nhẹ, lên ~300 m. Đi theo tốc độ người chậm nhất.'},t+h('toBridge'));
+  t += h('toBridge'); const tBridge = t;
+  add(t,'k-rest',TAG.rest,{en:'Break at '+PN('tt'),vi:'Nghỉ ở '+PN('tt')},{en:'Toilets here. Last reliable toilet: the lodge toilet was closed in October.',vi:'Có toilet. Toilet chắc chắn cuối cùng: toilet ở lodge đã đóng hồi tháng 10.'},t+h('bridgeBreak'));
+  t += h('bridgeBreak');
+  add(t,'k-hike',TAG.hike,{en:'Step climb → '+PN('top'),vi:'Leo bậc thang → '+PN('top')},{en:'1.6 km, +450 m of earth and timber steps. Bamboo grass near the top. Rest every 15–20 min; no ropes on this section.',vi:'1,6 km, lên ~450 m bậc đất và gỗ. Gần đỉnh là rừng trúc lùn. Nghỉ mỗi 15–20 phút; đoạn này không phải bám dây.'},t+h('toTop'));
+  t += h('toTop'); const tTop = t;
+  add(t,'k-top',TAG.top,{en:'Matcha viewpoint · lunch together',vi:'Điểm ngắm Matcha · ăn trưa chung'},{en:'Rice balls for everyone, photos of the green ridges. Put on the warm layer (about 11–16 °C, windy). Pack all trash out.',vi:'Cơm nắm cả nhóm, chụp ảnh đồi xanh. Mặc thêm áo ấm (khoảng 11–16 °C, gió). Mang hết rác xuống.'},t+h('top'));
+  t += h('top'); const tLeaveTop = t;
+  add(t,'k-hike',TAG.hike,{en:'Descend → '+PN('tt'),vi:'Xuống núi → '+PN('tt')},{en:'Steep steps: go slowly, use poles if you have them. Knees take the load here.',vi:'Bậc dốc: đi chậm, có gậy thì dùng. Đoạn này mỏi gối nhất.'},t+h('downBridge'));
+  t += h('downBridge');
+  add(t,'k-hike',TAG.hike,{en:'Road down → '+PN('cp'),vi:'Đường xuống → '+PN('cp')},(S.th==='taxi'?{en:'Call/LINE the taxi driver about 30 min before you reach the car park.',vi:'Gọi/LINE tài xế taxi khoảng 30 phút trước khi tới bãi xe.'}:{en:'About 4 km of gentle road back down. Check the next 綠11-A time on the way.',vi:'Khoảng 4 km đường dốc nhẹ đi xuống. Trên đường xem giờ chuyến 綠11-A kế tiếp.'}),t+h('downCar'));
+  t += h('downCar'); const tBack = t;
+
+  // 4. Back to Jiaoxi
+  let atBath = false;
+  if (S.th==='taxi'){
+    add(t,'k-ride',TAG.ride,{en:'Taxi back to '+(S.bath?PN('bath'):PN('jxs')),vi:'Taxi về '+(S.bath?PN('bath'):PN('jxs'))},{en:'Booked pickup; allow 15 min wait. Taxis are scarce in Yilan on weekends.',vi:'Xe đã hẹn; tính 15 phút chờ. Cuối tuần ở Nghi Lan taxi rất ít.'},t+25);
+    t += 25; atBath = S.bath; cost.push([{en:'Taxi trailhead → Jiaoxi (split)',vi:'Taxi chân núi → Jiaoxi (chia)'},200*cars/n]);
+  } else if (S.th==='bus'){
+    const r = nextIn(G11_BACK, t+5); if (r) used.g11back = r.x;
+    if (!r){ warns.push({bad:1,m:{en:'Missed the last 綠11-A bus. Switch to taxi.',vi:'Lỡ chuyến 綠11-A cuối. Đổi sang taxi.'}}); return {steps,warns,cost,sum:null}; }
+    add(r.m,'k-ride',TAG.ride,{en:'Bus 綠11-A → '+PN('jxs'),vi:'Bus 綠11-A → '+PN('jxs')},{en:'From the 五峰旗 stop near the car park, 11 min. Wait from '+hm(t)+'.',vi:'Từ trạm 五峰旗 gần bãi xe, 11 phút. Chờ từ '+hm(t)+'.'},r.m+11);
+    t = r.m+11; cost.push([{en:'Bus 綠11-A back',vi:'Bus 綠11-A về'},15]);
+  } else {
+    const w = S.pace==='relaxed'?50:40;
+    add(t,'k-hike',TAG.hike,{en:'Walk back to Jiaoxi',vi:'Đi bộ về Jiaoxi'},{en:'About 3 km. Tired legs: consider a taxi.',vi:'Khoảng 3 km. Mỏi chân thì gọi taxi.'},t+w);
+    t += w;
+  }
+  if (S.bath){
+    if (!atBath){ t += 10; }
+    add(t,'k-rest',TAG.rest,{en:'Foot bath at '+PN('bath'),vi:'Ngâm chân ở '+PN('bath')},{en:'Free hot-spring foot pools, open until 21:30. Bring a small towel. Then 10 min walk to Jiaoxi Station.',vi:'Hồ ngâm chân suối nước nóng miễn phí, mở tới 21:30. Mang khăn nhỏ. Sau đó đi bộ 10 phút ra ga Jiaoxi.'},t+40);
+    t += 50;
+  }
+  // 5. Jiaoxi -> Luodong
+  let r = nextIn(JX_LD, t+5), tTrainLD;
+  if (r){ tTrainLD = r.m; used.jxld = r.x; } else { tTrainLD = t+25; }
+  add(tTrainLD,'k-ride',TAG.ride,{en:'Train '+PN('jxs')+' → '+PN('lds'),vi:'Tàu '+PN('jxs')+' → '+PN('lds')},{en:(r?'':'(approximate: after 18:24 check the TRA app) ')+'15–27 min, NT$37 local / NT$58 express, tap EasyCard.',vi:(r?'':'(ước tính: sau 18:24 xem app TRA) ')+'15–27 phút, NT$37 tàu chậm / NT$58 tàu nhanh, quẹt EasyCard.'},tTrainLD+22);
+  t = tTrainLD+22; cost.push([{en:'Train Jiaoxi → Luodong',vi:'Tàu Jiaoxi → Luodong'},37]);
+  t += 10;
+  let leave = toM(S.leave);
+  if (leave - t < 45){ leave = t+60; warns.push({m:{en:'Not enough time at the night market, so the plan uses '+hm(leave)+' as the leave time. Move "Leave night market" later or leave Taipei earlier.',vi:'Không đủ thời gian ở chợ đêm nên plan tính giờ rời là '+hm(leave)+'. Dời giờ "Rời chợ đêm" muộn hơn hoặc rời Đài Bắc sớm hơn.'}}); }
+  else if (leave - t < 60) warns.push({m:{en:'Less than 1 hour at the night market. Move "Leave night market" later.',vi:'Ở chợ đêm chưa tới 1 tiếng. Dời giờ "Rời chợ đêm" muộn hơn.'}});
+  add(t,'k-top',TAG.food,{en:PN('nm'),vi:PN('nm')},{en:'Dinner and snacking around Zhongshan Park, 10 min walk from the station. Open daily 15:00–24:00. Leave at '+hm(leave)+'.',vi:'Ăn tối, ăn vặt quanh công viên Trung Sơn, cách ga 10 phút đi bộ. Mở hằng ngày 15:00–24:00. Rời lúc '+hm(leave)+'.'},leave);
+  // 6. Return
+  let home;
+  if (S.ret==='train'){
+    const rr = nextIn(LD_TPE, leave+12);
+    if (!rr){ warns.push({bad:1,m:{en:'No train left after that time (last 22:52). Leave earlier.',vi:'Hết tàu sau giờ đó (chuyến cuối 22:52). Rời sớm hơn.'}}); return {steps,warns,cost,sum:null}; }
+    const [d,a,name,fare] = rr.x; used.ldtpe = d;
+    add(rr.m,'k-ride',TAG.ride,{en:'Train '+name+' → '+PN('tms'),vi:'Tàu '+name+' → '+PN('tms')},{en:'NT$'+fare+(fare>300?'. Express: book seats in the TRA app now (on sale ~28 days ahead).':'. Local train, no reservation needed, tap EasyCard.'),vi:'NT$'+fare+(fare>300?'. Tàu nhanh: đặt ghế trên app TRA ngay (mở bán ~28 ngày trước).':'. Tàu chậm, không cần đặt, quẹt EasyCard.')},toM(a));
+    home = toM(a); cost.push([{en:'Train Luodong → Taipei',vi:'Tàu Luodong → Đài Bắc'},fare]);
+  } else {
+    const d = leave+15+15, bf = S.seat==='4'?121:150; used.retBus = hm(d);
+    if (d > toM('22:50')) { warns.push({bad:1,m:{en:'Last Kamalan bus from Luodong is 22:50. Leave earlier.',vi:'Bus Kamalan cuối từ Luodong là 22:50. Rời sớm hơn.'}}); }
+    add(leave+15,'k-ride',TAG.ride,{en:'Kamalan bus '+PN('ldb')+' → '+PN('tbs'),vi:'Bus Kamalan '+PN('ldb')+' → '+PN('tbs')},{en:'15 min walk to the bus station, ~15 min wait, ~90 min ride. NT$'+bf+'. Last bus 22:50. Ends at Taipei Bus Station, next to Taipei Main Station.',vi:'15 phút đi bộ ra bến, chờ ~15 phút, đi ~90 phút. NT$'+bf+'. Chuyến cuối 22:50. Xuống ở Taipei Bus Station, cạnh ga Taipei Main.'},d+90);
+    home = d+90; cost.push([{en:'Kamalan bus Luodong → Taipei',vi:'Bus Kamalan Luodong → Đài Bắc'},bf]);
+  }
+  add(home,'k-meet',{en:'Home',vi:'Về'},{en:'Back in Taipei',vi:'Về tới Đài Bắc'},{en:'Send a "home safe" message in the group chat.',vi:'Nhắn "đã về" vào nhóm chat.'});
+
+  if (tTop > toM('13:00')) warns.push({m:{en:'You reach the top after 13:00, when fog often rolls in. Leave Taipei earlier.',vi:'Tới đỉnh sau 13:00, lúc sương hay kéo lên. Rời Đài Bắc sớm hơn.'}});
+  if (tLeaveTop > toM('13:45')) warns.push({bad:1,m:{en:'Leaving the top after 13:45 risks walking down in the dark (sunset 17:03). Leave Taipei earlier.',vi:'Rời đỉnh sau 13:45 dễ phải xuống núi lúc trời tối (lặn 17:03). Rời Đài Bắc sớm hơn.'}});
+  else if (tBack > toM('16:45')) warns.push({m:{en:'Back at the car park close to sunset (17:03). Carry headlamps.',vi:'Về bãi xe sát giờ mặt trời lặn (17:03). Mang đèn pin.'}});
+  if (home > toM('22:30')) warns.push({m:{en:'Home after 22:30.',vi:'Về nhà sau 22:30.'}});
+
+  const sub = cost.reduce((a,c)=>a+c[1],0);
+  return {steps,warns,cost,sub,used,sum:{meet:steps[0].t,start,tTop,tLeaveTop,tBack,home,tBridge,tShrine,hikeMin:tBack-start}};
+}
+
+/* ---------- render ---------- */
+const $ = id => document.getElementById(id);
+function seg(id, opts, key){
+  const el = $(id); el.innerHTML='';
+  Object.entries(opts).forEach(([k,v])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=L(v.lbl||v); b.setAttribute('aria-pressed', S[key]===k); b.onclick=()=>{S[key]=k; save(); render();}; el.appendChild(b); });
+}
+function save(){ LS.set('mm-state-v4', JSON.stringify(S)); }
+
+function render(){
+  document.documentElement.setAttribute('data-lang', lang);
+  $('lang-en').setAttribute('aria-pressed', lang==='en'); $('lang-vi').setAttribute('aria-pressed', lang==='vi');
+  seg('pace',PACE,'pace'); seg('go',GO,'go'); seg('th',TH,'th'); seg('ret',RET,'ret'); seg('seat',SEAT,'seat');
+  $('n').value=S.n; $('dep').value=S.dep; $('leave').value=S.leave; $('bath').checked=!!S.bath;
+  const R = compute(S);
+  // warnings
+  $('warns').innerHTML = R.warns.map(w=>'<p class="'+(w.bad?'bad':'')+'">'+L(w.m)+'</p>').join('');
+  // timeline
+  $('tl').innerHTML = R.steps.map(s=>'<div class="st '+s.kind+'"><div class="t">'+hm(s.t)+(s.t2?'<small>→ '+hm(s.t2)+'</small>':'')+'</div><div class="rail"><span class="dot"></span><span class="ln"></span></div><div class="body"><div class="ttl"><span class="tag">'+L(s.tag)+'</span>'+L(s.title)+'</div><div class="nt">'+L(s.note)+'</div></div></div>').join('');
+  // summary
+  if (R.sum){
+    const m=R.sum, hh=Math.floor(m.hikeMin/60), mm=m.hikeMin%60, total=R.sub*1.1;
+    const tile=(k,v,s,cls)=>'<div class="'+(cls||'')+'"><div class="k">'+L(k)+'</div><div class="v">'+v+'</div><div class="s">'+L(s)+'</div></div>';
+    $('sum').innerHTML =
+      tile({en:'Meet',vi:'Tập trung'},hm(m.meet),{en:'Taipei Main Stn',vi:'Ga Taipei Main'})+
+      tile({en:'Start hiking',vi:'Bắt đầu leo'},hm(m.start),{en:'Wufengqi car park',vi:'Bãi xe Wufengqi'})+
+      tile({en:'At the top',vi:'Tới đỉnh'},hm(m.tTop),{en:'leave by '+hm(m.tLeaveTop),vi:'rời đỉnh '+hm(m.tLeaveTop)},'hl')+
+      tile({en:'Hike done',vi:'Xong leo'},hm(m.tBack),{en:hh+' h '+pad(mm)+' on foot',vi:hh+' giờ '+pad(mm)+' đi bộ'})+
+      tile({en:'Home',vi:'Về tới'},hm(m.home),{en:'Taipei',vi:'Đài Bắc'})+
+      tile({en:'Per person',vi:'Mỗi người'},nt(total),{en:'transport + 10% buffer',vi:'đi lại + 10% dự phòng'});
+  } else $('sum').innerHTML='';
+  // cost
+  $('cost').innerHTML = '<tr><th>'+L({en:'Item',vi:'Hạng mục'})+'</th><th class="r">'+L({en:'Per person',vi:'Mỗi người'})+'</th></tr>'+
+    R.cost.map(c=>'<tr><td>'+L(c[0])+'</td><td class="r">'+nt(c[1])+'</td></tr>').join('')+
+    (R.sum?'<tr><td>'+L({en:'Buffer 10%',vi:'Dự phòng 10%'})+'</td><td class="r">'+nt(R.sub*0.1)+'</td></tr><tr class="tot"><td>'+L({en:'Total',vi:'Tổng'})+'</td><td class="r">'+nt(R.sub*1.1)+'</td></tr><tr><td class="muted">'+L({en:'Whole group ('+S.n+')',vi:'Cả nhóm ('+S.n+' người)'})+'</td><td class="r muted">'+nt(R.sub*1.1*S.n)+'</td></tr>':'');
+  // modes comparison
+  const modes = [
+    [{en:'Kamalan bus 1915',vi:'Bus Kamalan 1915'},'台北轉運站',{en:'~65–75 min',vi:'~65–75 phút'},'NT$94–115'],
+    [{en:'Capital bus 1572',vi:'Bus Capital 1572'},'市府轉運站',{en:'~60–75 min',vi:'~60–75 phút'},'NT$103'],
+    [{en:'TRA local / express',vi:'Tàu TRA chậm / nhanh'},'台北車站',{en:'90–130 min / 70–90 min',vi:'90–130 / 70–90 phút'},'NT$181 / 281'],
+    [{en:'Taxi Jiaoxi ↔ trailhead',vi:'Taxi Jiaoxi ↔ chân núi'},{en:'per car',vi:'mỗi xe'},{en:'~10 min',vi:'~10 phút'},'NT$180–220'],
+    [{en:'Bus 綠11-A',vi:'Bus 綠11-A'},{en:'14 trips/day',vi:'14 chuyến/ngày'},{en:'~13 min',vi:'~13 phút'},'NT$15'],
+    [{en:'Chartered 9-seat van',vi:'Thuê xe 9 chỗ + tài xế'},{en:'whole day',vi:'cả ngày'},{en:'door to door',vi:'đón tận nơi'},'NT$5,800–8,000']
+  ];
+  $('modes').innerHTML = '<tr><th>'+L({en:'Option',vi:'Cách đi'})+'</th><th>'+L({en:'From',vi:'Từ'})+'</th><th>'+L({en:'Time',vi:'Thời gian'})+'</th><th class="r">'+L({en:'Fare',vi:'Giá'})+'</th></tr>'+
+    modes.map(r=>'<tr><td>'+L(r[0])+'</td><td>'+L(r[1])+'</td><td>'+L(r[2])+'</td><td class="r">'+r[3]+'</td></tr>').join('');
+  links(); profile(R); pack(); lists(); times(R); tabs();
+}
+
+let tab = (location.hash==='#times') ? 'times' : (LS.get('mm-tab')==='times'?'times':'plan');
+function tabs(){
+  ['plan','times'].forEach(k=>{ $('tab-'+k).hidden = tab!==k; $('tabbtn-'+k).setAttribute('aria-selected', tab===k); });
+}
+function times(R){
+  const u = (R && R.used) || {}, Y = '<span class="yours">'+L({en:'your ride',vi:'chuyến của bạn'})+'</span>';
+  const th = cols => '<tr>'+cols.map((c,i)=>'<th'+(i&&i===cols.length-1?' class="r"':'')+'>'+L(c)+'</th>').join('')+'</tr>';
+  const row = (on, cells) => '<tr'+(on?' class="on"':'')+'>'+cells.map((c,i)=>'<td'+(i&&i===cells.length-1?' class="r"':'')+'>'+c+(on&&i===0?Y:'')+'</td>').join('')+'</tr>';
+  const panel = (n, title, sub, body) => '<section class="panel"><div class="step">'+L({en:'Step',vi:'Chặng'})+' '+n+'</div><h2>'+L(title)+'</h2><p class="hint">'+L(sub)+'</p><div class="tblwrap"><table>'+body+'</table></div></section>';
+  const add = (m,k) => hm(toM(m)+k);
+  let h = '';
+  // 1
+  h += panel(1,{en:'Taipei → Jiaoxi',vi:'Đài Bắc → Jiaoxi'},{en:'Capital 1572 leaves from Taipei City Hall Bus Station (市府轉運站): from Taipei Main take the MRT Bannan line 5 stops, ~10 min. Kamalan 1915 leaves from Taipei Bus Station (台北轉運站) next to Taipei Main.',vi:'Capital 1572 đi từ bến Taipei City Hall (市府轉運站): từ ga Taipei Main đi MRT tuyến Bannan 5 trạm, ~10 phút. Kamalan 1915 đi từ Taipei Bus Station (台北轉運站) cạnh ga Taipei Main.'},
+    th([{en:'Depart',vi:'Giờ đi'},{en:'Arrive',vi:'Giờ tới'},{en:'Service',vi:'Xe / tàu'},{en:'Fare',vi:'Giá'}])+
+    row(S.go==='capital', [S.go==='capital'?S.dep:L({en:'every 10–20 min',vi:'10–20 phút/chuyến'}), S.go==='capital'?'~'+add(S.dep,75):'+60–75′', 'Capital 1572 市府轉運站 → 礁溪轉運站', 'NT$103'])+
+    row(S.go==='kamalan', [S.go==='kamalan'?S.dep:L({en:'every 15–20 min',vi:'15–20 phút/chuyến'}), S.go==='kamalan'?'~'+add(S.dep,75):'+65–75′', 'Kamalan 1915 台北轉運站 → 礁溪轉運站', 'NT$94 / 115'])+
+    TRAIN_TO.map(x=>row(u.trainTo===x[0],[x[0],x[1],'TRA '+x[2]+' 台北 → 礁溪','NT$'+x[3]])).join(''));
+  // 2
+  h += panel(2,{en:'Bus 綠11-A: Jiaoxi → trailhead',vi:'Bus 綠11-A: Jiaoxi → chân núi'},{en:'台灣好行 礁溪線 A. NT$15 with EasyCard. The bus calls at Jiaoxi Station, then Jiaoxi Bus Station 5 min later.',vi:'台灣好行 礁溪線 A. NT$15 quẹt EasyCard. Xe ghé ga Jiaoxi trước, 5 phút sau tới bến xe Jiaoxi.'},
+    th([{en:'Jiaoxi Stn 礁溪車站',vi:'Ga Jiaoxi 礁溪車站'},{en:'Jiaoxi Bus Stn 礁溪轉運站',vi:'Bến xe 礁溪轉運站'},{en:'Arrive 五峰旗',vi:'Tới 五峰旗'}])+
+    G11_OUT.map(x=>row(u.g11out===x,[x,add(x,5),add(x,13)])).join(''));
+  // 3
+  h += panel(3,{en:'Bus 綠11-A: trailhead → Jiaoxi',vi:'Bus 綠11-A: chân núi → Jiaoxi'},{en:'From the 五峰旗 stop by the car park. If you miss one, the next is 35–90 min later.',vi:'Từ trạm 五峰旗 cạnh bãi xe. Lỡ chuyến thì chuyến sau cách 35–90 phút.'},
+    th([{en:'Depart 五峰旗',vi:'Rời 五峰旗'},{en:'Arrive Jiaoxi Stn',vi:'Tới ga Jiaoxi'}])+
+    G11_BACK.map(x=>row(u.g11back===x,[x,add(x,11)])).join(''));
+  // 4
+  h += panel(4,{en:'Train: Jiaoxi → Luodong',vi:'Tàu: Jiaoxi → Luodong'},{en:'15–27 min, NT$37 local / NT$58 express, tap EasyCard. Luodong Night Market is 10 min walk from Luodong Station.',vi:'15–27 phút, NT$37 tàu chậm / NT$58 tàu nhanh, quẹt EasyCard. Chợ đêm Luodong cách ga Luodong 10 phút đi bộ.'},
+    th([{en:'Depart 礁溪',vi:'Rời 礁溪'},{en:'Arrive 羅東 (approx.)',vi:'Tới 羅東 (ước tính)'}])+
+    JX_LD.map(x=>row(u.jxld===x,[x,'~'+add(x,20)])).join(''));
+  // 5
+  h += panel(5,{en:'Luodong → Taipei',vi:'Luodong → Đài Bắc'},{en:'Kamalan buses leave from Luodong Bus Station (羅東轉運站), 15 min walk from the night market, and end at Taipei Bus Station. Express trains need a seat ticket from the TRA app.',vi:'Bus Kamalan đi từ bến xe Luodong (羅東轉運站), cách chợ đêm 15 phút đi bộ, về tới Taipei Bus Station. Tàu nhanh cần vé có ghế đặt trên app TRA.'},
+    th([{en:'Depart',vi:'Giờ đi'},{en:'Arrive Taipei',vi:'Tới Đài Bắc'},{en:'Service',vi:'Xe / tàu'},{en:'Fare',vi:'Giá'}])+
+    row(S.ret==='bus',[S.ret==='bus'&&u.retBus?u.retBus:L({en:'frequent, last 22:50',vi:'nhiều chuyến, cuối 22:50'}), S.ret==='bus'&&u.retBus?'~'+add(u.retBus,90):'+80–90′','Kamalan 羅東 → 台北轉運站','NT$121 / 150'])+
+    LD_TPE.map(x=>row(u.ldtpe===x[0],[x[0],hm(toM(x[1])),'TRA '+x[2],'NT$'+x[3]])).join(''));
+  $('ttgrid').innerHTML = h;
+}
+function lk(name, han, href, btn){ return '<div class="lk"><div class="nm">'+name+(han?'<span class="han">'+han+'</span>':'')+'</div><a href="'+href+'" target="_blank" rel="noopener">'+btn+'</a></div>'; }
+function links(){
+  const open = L({en:'Open',vi:'Mở'}), map = L({en:'Map',vi:'Bản đồ'}), go = L({en:'Route',vi:'Chỉ đường'});
+  $('gps').innerHTML =
+    lk(L({en:'Official trail KML (Forestry Agency)',vi:'File KML chính thức (Forestry Agency)'}),'聖母登山步道 009.kml','https://recreation.forest.gov.tw/Files/RT/GE/009.kml','KML')+
+    lk(L({en:'Official trail page (English)',vi:'Trang trail chính thức (tiếng Anh)'}),L({en:'status, signal points, weather',vi:'trạng thái, điểm có sóng, thời tiết'}),'https://recreation.forest.gov.tw/EN/Trail/RT?tr_id=009',open)+
+    lk(L({en:'Hikingbook guide + GPX',vi:'Hướng dẫn + GPX trên Hikingbook'}),L({en:'import into the Hikingbook app',vi:'nhập vào app Hikingbook'}),'https://en-us.hikingbook.net/posts/%E5%AE%9C%E8%98%AD%E6%8A%B9%E8%8C%B6%E5%B1%B1%E8%81%96%E6%AF%8D%E5%B1%B1%E8%8E%8A-%E5%AE%8C%E6%95%B4%E8%B7%AF%E7%B7%9A-%E4%BA%A4%E9%80%9A-%E9%81%8E%E5%A4%9C%E8%B3%87%E8%A8%8A',open)+
+    lk(L({en:'健行筆記 trail page',vi:'Trang trail 健行筆記'}),L({en:'latest trail reports',vi:'báo cáo đường mới nhất'}),'https://hiking.biji.co/index.php?q=trail&act=detail&id=382',open);
+  const g = GO[S.go];
+  $('dirs').innerHTML =
+    lk(PN(g.from)+' → '+L(P[g.to]),'',gd(P[g.from].q, P[g.to].han, 'transit'),go)+
+    lk(L(P.jxs)+' → '+L(P.cp),'',gd('礁溪車站','五峰旗風景區停車場','driving'),go)+
+    lk(L({en:'Car park → Holy Mother Lodge (walking)',vi:'Bãi xe → Holy Mother Lodge (đi bộ)'}),'',gd(P.cp.q,P.top.q,'walking'),go)+
+    lk(L(P.jxs)+' → '+L(P.nm),'',gd('礁溪車站','羅東夜市','transit'),go)+
+    lk(L(P.nm)+' → '+L(P.tms),'',gd('羅東夜市','台北車站','transit'),go);
+  $('places').innerHTML = ['cp','sm','tt','top','jxs','jxb','bath','lds','nm'].map(k=>lk(L(P[k]),P[k].han,gm(/^\d/.test(P[k].q)?P[k].q:P[k].han),map)).join('');
+}
+
+function profile(R){
+  const pts=[[0,60],[0.3,100],[0.65,180],[1.4,230],[2.3,310],[3.2,400],[4.0,480],[4.3,560],[4.7,680],[5.1,800],[5.44,885]];
+  const W=640,H=250,x0=46,x1=622,y0=210,y1=26, X=k=>x0+k/5.6*(x1-x0), Y=a=>y0-a/1000*(y0-y1);
+  let s='';
+  [0,250,500,750,1000].forEach(a=>{ s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+Y(a)+'" y2="'+Y(a)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(x0-6)+'" y="'+(Y(a)+4)+'" text-anchor="end">'+a+' m</text>'; });
+  [0,1,2,3,4,5].forEach(k=>{ s+='<text x="'+X(k)+'" y="'+(y0+16)+'" text-anchor="middle">'+k+' km</text>'; });
+  const line = pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  s+='<polygon points="'+X(0)+','+y0+' '+line+' '+X(5.44)+','+y0+'" fill="var(--profile)"/>';
+  s+='<polyline points="'+line+'" fill="none" stroke="var(--matcha)" stroke-width="2.5" stroke-linejoin="round"/>';
+  const sm = R.sum || {};
+  const marks=[[0,60,{en:'Car park',vi:'Bãi xe'},sm.start,'start'],[0.65,180,{en:'Shrine',vi:'Nhà thờ'},sm.tShrine,'start'],[4.0,480,{en:'Tongtian Bridge',vi:'Cầu Tongtian'},sm.tBridge,'end'],[5.44,885,{en:'Matcha viewpoint',vi:'Điểm ngắm Matcha'},sm.tTop,'end']];
+  marks.forEach(([k,a,l,t,anc],i)=>{
+    const cx=X(k), cy=Y(a), dy = i===1? -30 : -16;
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--surface)" stroke="var(--matcha)" stroke-width="2.5"/>';
+    const tx = anc==='end'? cx-8 : cx+(i===0?2:8);
+    s+='<text class="lbl" x="'+tx+'" y="'+(cy+dy)+'" text-anchor="'+anc+'">'+L(l)+' · '+a+' m</text>';
+    if (t!=null) s+='<text class="tm" x="'+tx+'" y="'+(cy+dy+14)+'" text-anchor="'+anc+'">'+hm(t)+'</text>';
+  });
+  s+='<text x="'+X(2.2)+'" y="'+(Y(300)+34)+'" text-anchor="middle">'+L({en:'gentle road',vi:'đường dốc nhẹ'})+'</text>';
+  s+='<text x="'+X(4.55)+'" y="'+(Y(650)+44)+'" text-anchor="middle">'+L({en:'steps',vi:'bậc thang'})+'</text>';
+  $('prof').innerHTML = s;
+}
+
+const PACK = [
+  [{en:'Wear',vi:'Mặc'},[
+    {en:'Trail or running shoes with good grip (not brand new)',vi:'Giày trail/chạy bộ đế bám tốt (không phải giày mới)'},
+    {en:'Quick-dry T-shirt + light fleece or jacket for the top',vi:'Áo thun nhanh khô + áo nỉ mỏng/áo khoác cho lúc lên đỉnh'},
+    {en:'Windbreaker or light rain jacket',vi:'Áo gió hoặc áo mưa mỏng'},
+    {en:'Cap, sunglasses, sunscreen (sunny forecast)',vi:'Mũ, kính râm, kem chống nắng (dự báo nắng)'},
+    {en:'Comfortable pants you can climb steps in',vi:'Quần thoải mái để leo bậc'}]],
+  [{en:'Carry (everyone)',vi:'Mang theo (mỗi người)'},[
+    {en:'Water 1.5–2 L (lodge tap may be off)',vi:'Nước 1,5–2 L (vòi nước ở lodge có thể bị khóa)'},
+    {en:'Snacks: nuts, bananas, chocolate, electrolyte drink',vi:'Đồ ăn vặt: hạt, chuối, sô-cô-la, nước điện giải'},
+    {en:'EasyCard with ≥ NT$500 + cash for taxi and night market',vi:'EasyCard còn ≥ NT$500 + tiền mặt cho taxi và chợ đêm'},
+    {en:'ID / ARC',vi:'Thẻ cư trú / giấy tờ tùy thân'},
+    {en:'Phone charged + power bank',vi:'Điện thoại sạc đầy + sạc dự phòng'},
+    {en:'Small towel (sweat + foot bath), spare socks',vi:'Khăn nhỏ (lau mồ hôi + ngâm chân), tất dự phòng'},
+    {en:'Tissues, hand sanitizer, small trash bag',vi:'Khăn giấy, nước rửa tay, túi rác nhỏ'},
+    {en:'Personal meds, plasters',vi:'Thuốc cá nhân, băng cá nhân'},
+    {en:'Trekking poles (optional, helps knees going down)',vi:'Gậy leo núi (không bắt buộc, đỡ gối khi xuống)'}]],
+  [{en:'Leader (Nguyen)',vi:'Trưởng nhóm (Nguyen)'},[
+    {en:'Rice balls for 4 (+1 spare), buy morning of',vi:'Cơm nắm cho 4 người (+1 dự phòng), mua sáng hôm đi'},
+    {en:'Headlamp or phone torch',vi:'Đèn pin đội đầu hoặc đèn điện thoại'},
+    {en:'Mini first-aid kit, whistle',vi:'Túi sơ cứu nhỏ, còi'},
+    {en:'Offline map + KML/GPX loaded in Hikingbook',vi:'Bản đồ offline + KML/GPX trong app Hikingbook'},
+    {en:'Taxi driver\'s number / LINE for the pickup',vi:'Số / LINE tài xế taxi để hẹn đón'},
+    {en:'Backup if no taxi: 綠11-A bus, out 08:35 from Jiaoxi Bus Station, back 16:40 / 17:35 from 五峰旗',vi:'Dự phòng nếu không có taxi: bus 綠11-A, đi 08:35 từ bến xe Jiaoxi, về 16:40 / 17:35 từ trạm 五峰旗'},
+    {en:'Group chat with live location on',vi:'Nhóm chat, bật chia sẻ vị trí'}]]
+];
+function pack(){
+  let done={}; try{done=JSON.parse(LS.get('mm-pack')||'{}')}catch(e){}
+  $('pack').innerHTML = PACK.map((g,gi)=>'<div><div class="sub-h">'+L(g[0])+'</div><ul>'+g[1].map((it,ii)=>{const id='p'+gi+'-'+ii; return '<li><label><input type="checkbox" id="'+id+'"'+(done[id]?' checked':'')+'><span>'+L(it)+'</span></label></li>';}).join('')+'</ul></div>').join('');
+  $('pack').querySelectorAll('input').forEach(i=>i.onchange=()=>{done[i.id]=i.checked; LS.set('mm-pack',JSON.stringify(done));});
+}
+function lists(){
+  const rules = [
+    {en:'Turnaround: start down by 13:45 wherever you are. If the slow walker is struggling at Tongtian Bridge, the bridge is a fine finish.',vi:'Mốc quay đầu: 13:45 bắt đầu xuống dù đang ở đâu. Nếu người chậm mệt ở cầu Tongtian thì dừng ở đó cũng được.'},
+    {en:'Walk at the slowest person\'s pace; leader at the front, one person at the back. Regroup at the shrine, the bridge and the top.',vi:'Đi theo nhịp người chậm nhất; trưởng nhóm đi đầu, một người đi cuối. Gom nhóm ở nhà thờ, cầu và trên đỉnh.'},
+    {en:'Stay on the easy route: the path on to Sanjiaolun Mountain (三角崙山) has ropes and is not part of this plan.',vi:'Chỉ đi tuyến dễ: đường tiếp lên núi Sanjiaolun (三角崙山) phải bám dây, không nằm trong plan này.'},
+    {en:'Toilets: car park, shrine, Tongtian Bridge. The lodge toilet may still be closed.',vi:'Toilet: bãi xe, nhà thờ, cầu Tongtian. Toilet ở lodge có thể vẫn đóng.'},
+    {en:'No bins on the trail: carry all trash back down.',vi:'Trên trail không có thùng rác: mang hết rác xuống.'},
+    {en:'Emergency: 119 (fire/ambulance), 112 if no signal on your network. There is an AED at the rest pavilion around km 4.7.',vi:'Khẩn cấp: 119 (cứu hỏa/cấp cứu), 112 nếu mạng của bạn mất sóng. Có máy AED ở chòi nghỉ khoảng km 4,7.'}
+  ];
+  const todo = [
+    {en:'Nothing to book: every bus and train on the final plan takes EasyCard. Everyone tops up at least NT$500.',vi:'Không cần đặt vé: mọi bus và tàu trong plan đã chốt đều quẹt EasyCard. Mỗi người nạp ít nhất NT$500.'},
+    {en:'Thu 3 – Fri 4 Dec: check the trail status on the official page (it closes for any heavy-rain warning).',vi:'Thứ 5–6 (3–4/12): kiểm tra trạng thái trail trên trang chính thức (đóng khi có cảnh báo mưa lớn).'},
+    {en:'Fri 4 Dec evening: check the CWA forecast for Jiaoxi; download offline maps and the KML; charge phones and power banks.',vi:'Tối thứ 6 (4/12): xem dự báo CWA cho Jiaoxi; tải bản đồ offline và file KML; sạc điện thoại, sạc dự phòng.'},
+    {en:'Sat morning: Nguyen buys rice balls; everyone tops up EasyCard.',vi:'Sáng thứ 7: Nguyen mua cơm nắm; mọi người nạp EasyCard.'},
+    {en:'If it rains hard: skip the climb. Walk to Wufengqi Falls (0.3 km), soak at Tangweigou, then the night market as planned.',vi:'Nếu mưa lớn: bỏ leo. Đi bộ tới thác Wufengqi (0,3 km), ngâm chân ở Tangweigou, rồi đi chợ đêm như cũ.'}
+  ];
+  $('rules').innerHTML = rules.map(r=>'<li>'+L(r)+'</li>').join('');
+  $('todo').innerHTML = todo.map(r=>'<li>'+L(r)+(r===todo[2]?' <a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10002" target="_blank" rel="noopener">CWA Yilan</a>':'')+'</li>').join('');
+}
+
+$('n').oninput=e=>{S.n=Math.max(1,Math.min(20,parseInt(e.target.value)||1)); save(); render();};
+$('dep').onchange=e=>{ if(e.target.value){S.dep=e.target.value; save(); render();}};
+$('leave').onchange=e=>{ if(e.target.value){S.leave=e.target.value; save(); render();}};
+$('bath').onchange=e=>{S.bath=e.target.checked; save(); render();};
+['plan','times'].forEach(k=>{ $('tabbtn-'+k).onclick=()=>{ tab=k; LS.set('mm-tab',k); try{history.replaceState(null,'',k==='times'?'#times':'#plan')}catch(e){} tabs(); }; });
+window.addEventListener('hashchange',()=>{ if(location.hash==='#times'||location.hash==='#plan'){ tab=location.hash.slice(1); tabs(); }});
+$('reset').onclick=()=>{S=Object.assign({},DEF); save(); render();};
+$('budget').onclick=()=>{S=Object.assign({},COMFORT,{n:S.n}); save(); render();};
+$('lang-en').onclick=()=>{lang='en'; LS.set('mm-lang','en'); render();};
+$('lang-vi').onclick=()=>{lang='vi'; LS.set('mm-lang','vi'); render();};
+if (typeof window!=='undefined') window.__compute = compute;
+render();
+})();
+</script>
+
+</body>
+</html>

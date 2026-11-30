@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hehuanshan Route Picker</title>
+</head>
+<body>
+<nav style="padding:10px max(16px,env(safe-area-inset-left,0px)) 0;font:600 14px system-ui,sans-serif"><a href="../" style="color:inherit">&larr; All plans</a></nav>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: control bar on top; picker column + map/itinerary column; stacks on phones */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --ink:#18242b; --muted:#5b6a70; --line:#d6dedc;
+  --jade:#0f7c74; --jade-soft:#d9efec; --rock:#6b7c86; --amber:#b86a12; --amber-soft:#f7ead9;
+  --stay:#6a4fb3; --stay-soft:#ebe6f7; --danger:#b23a3a; --danger-soft:#f6e1e1; --sea:#e4eef3; --land:#eef0ea;
+  --d1:#0f7c74; --d2:#b86a12; --d3:#6a4fb3;
+  --f:"Be Vietnam Pro", system-ui, "PingFang TC", "Noto Sans TC", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181b; --surface:#182226; --ink:#e6eeef; --muted:#9aabb0; --line:#2a383d;
+  --jade:#4cc3b7; --jade-soft:#173a37; --rock:#8d9da5; --amber:#e8a24c; --amber-soft:#3a2b18;
+  --stay:#a993ec; --stay-soft:#2a2440; --danger:#ec8a8a; --danger-soft:#3c2222; --sea:#14232b; --land:#1d282b;
+  --d1:#4cc3b7; --d2:#e8a24c; --d3:#a993ec; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181b; --surface:#182226; --ink:#e6eeef; --muted:#9aabb0; --line:#2a383d;
+  --jade:#4cc3b7; --jade-soft:#173a37; --rock:#8d9da5; --amber:#e8a24c; --amber-soft:#3a2b18;
+  --stay:#a993ec; --stay-soft:#2a2440; --danger:#ec8a8a; --danger-soft:#3c2222; --sea:#14232b; --land:#1d282b;
+  --d1:#4cc3b7; --d2:#e8a24c; --d3:#a993ec; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.5;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(22px,4vw,28px);font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:15px;font-weight:700;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+.han{color:var(--muted);font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.bar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.bar input,.bar select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bar input[type=number]{width:52px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:4px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 10px;font-size:13px}
+.presets button:hover{border-color:var(--jade)}
+
+.grid{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.group-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.pick{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px}
+.pick:hover{border-color:var(--jade)}
+.pick .box{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800}
+.pick[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft)}
+.pick[aria-pressed="true"] .box{background:var(--jade);border-color:var(--jade);color:#fff}
+.pick.sleep[aria-pressed="true"]{border-color:var(--stay);background:var(--stay-soft)}
+.pick.sleep[aria-pressed="true"] .box{background:var(--stay);border-color:var(--stay)}
+.pick .nm{font-weight:600;line-height:1.3}
+.pick .sub{font-size:12px;color:var(--muted)}
+.pick .dur{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
+
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:620px){.sum{grid-template-columns:repeat(2,1fr)}}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
+.sum .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sum .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.sum .total{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sum .total .k{color:var(--bg);opacity:.75}
+
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+svg#map{display:block;width:100%;height:auto;background:var(--sea)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:0;border-top:3px solid var(--muted)}
+
+.it{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dayh{display:flex;align-items:center;gap:8px;padding:9px 12px;font-weight:700;border-bottom:1px solid var(--line);background:var(--bg)}
+.dayh i{width:4px;height:16px;border-radius:2px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row time{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
+.stop .nm{font-weight:700}
+.stop .meta{font-size:12px;color:var(--muted)}
+.stopline{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ctrl{display:flex;gap:2px;flex-shrink:0}
+.ctrl button{border:1px solid var(--line);background:var(--bg);border-radius:5px;width:26px;height:24px;font-size:12px;line-height:1}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;margin-right:6px;vertical-align:1px}
+.hop{background:var(--bg);font-size:13px}
+.hop time{font-weight:600;color:var(--muted)}
+.hop .main{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.mode{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid var(--line);background:var(--surface);text-transform:uppercase;letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.opts button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 9px;font-size:12px}
+.opts button[aria-pressed="true"]{border-color:var(--jade);color:var(--jade);font-weight:700}
+.opts button:disabled{opacity:.45;cursor:not-allowed}
+.warn{font-size:12px;color:var(--danger);font-weight:600}
+.note{font-size:12px;color:var(--muted)}
+.tag{font-size:11px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--amber-soft);color:var(--amber);margin-left:4px;white-space:nowrap}
+.empty{padding:24px 16px;text-align:center;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted)}
+.lang{display:inline-flex}
+html:not([data-lang="vi"]) .vi{display:none!important}
+html[data-lang="vi"] .en{display:none!important}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1><span class="en">Pick places, get the route</span><span class="vi">Chọn điểm, ra lộ trình</span></h1>
+      <p class="muted"><span class="en">Sun Moon Lake · Qingjing · Hehuanshan · Puli · Taroko · Hualien. From and back to Taipei Main Station.</span><span class="vi">Nhật Nguyệt · Thanh Cảnh · Hợp Hoan · Phố Lý · Taroko · Hoa Liên. Đi và về Taipei Main Station.</span></p>
+    </div>
+    <div class="seg lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button><button data-lang="vi" aria-pressed="false">VI</button>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="presets">
+      <span class="muted" style="font-size:13px"><span class="en">Presets:</span><span class="vi">Mẫu:</span></span>
+      <button data-preset="F"><span class="en">FINAL: Hehuan all day + Qingjing night</span><span class="vi">CHỐT: Hợp Hoan cả ngày + ngủ Thanh Cảnh</span></button>
+      <button data-preset="P"><span class="en">Sat night Puli + Hehuan sunrise</span><span class="vi">Tối T7 Phố Lý + bình minh Hợp Hoan</span></button>
+      <button data-preset="G"><span class="en">Sunrise + grassland (sheep show)</span><span class="vi">Bình minh + thảo nguyên (show cừu)</span></button>
+      <button data-preset="G3"><span class="en">+ Qingjing night + Sun Moon Lake (3 days)</span><span class="vi">+ ngủ Thanh Cảnh + Nhật Nguyệt (3 ngày)</span></button>
+      <button data-preset="D"><span class="en">Sun Moon Lake + sunrise</span><span class="vi">Nhật Nguyệt + bình minh</span></button>
+      <button data-preset="A"><span class="en">Hualien → Hehuanshan</span><span class="vi">Hoa Liên → Hợp Hoan</span></button>
+      <button data-preset="clear"><span class="en">Clear</span><span class="vi">Xóa hết</span></button>
+    </div>
+    <label for="group"><span class="en">People</span><span class="vi">Số người</span> <input id="group" type="number" min="1" max="8" value="2"></label>
+    <label for="date"><span class="en">Day 1</span><span class="vi">Ngày 1</span> <input id="date" type="date" value="2026-11-21"></label>
+    <label for="start1"><span class="en">Leave Taipei</span><span class="vi">Rời Taipei</span> <input id="start1" type="time" value="18:15"></label>
+    <label for="startN"><span class="en">Next days start</span><span class="vi">Các ngày sau bắt đầu</span> <input id="startN" type="time" value="07:30"></label>
+    <div class="seg" role="group" aria-label="Priority">
+      <button data-pref="cost" aria-pressed="true"><span class="en">Cheapest</span><span class="vi">Rẻ nhất</span></button><button data-pref="time" aria-pressed="false"><span class="en">Fastest</span><span class="vi">Nhanh nhất</span></button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <div class="panel" id="picker"></div>
+      <p class="foot"><span class="en">Tap in the order you want to visit. Add a "Sleep" stop to end a day. Use ↑ ↓ in the itinerary to reorder.</span><span class="vi">Bấm theo thứ tự muốn đi. Thêm một điểm "Ngủ" để kết thúc một ngày. Dùng ↑ ↓ trong lịch trình để đổi thứ tự.</span></p>
+    </div>
+    <div class="col">
+      <div class="sum" id="sum"></div>
+      <div class="mapbox">
+        <svg id="map" viewBox="0 0 700 420" role="img" aria-label="Route map"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="it"></div>
+      <p class="foot"><span class="en">Bus and train times: Highway Bureau timetable API, Nantou Bus, THSR and TRA, checked 17–18 Nov 2026. Taxi, private-car and lodging prices are estimates (~). Taroko road: release windows 06:30–08:00, 10:00–10:05, 12:00–13:00, 15:00–15:05, 17:00–18:00. Check 168.thb.gov.tw before going.</span><span class="vi">Giờ bus và tàu: API lịch chạy của Cục Công lộ, Nantou Bus, THSR và TRA, tra ngày 17–18/11/2026. Giá taxi, xe thuê và chỗ ngủ là ước tính (~). Đường Taroko chỉ cho xe qua theo khung 06:30–08:00, 10:00–10:05, 12:00–13:00, 15:00–15:05, 17:00–18:00. Xem 168.thb.gov.tw trước khi đi.</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+let LANG="en";
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?x[LANG]:x;
+const T=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
+const F=m=>{m=Math.round(m);const h=Math.floor(m/60),mm=((m%60)+60)%60;return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0")};
+const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?`${h}h${String(r).padStart(2,"0")}`:`${h}h`):`${r}′`};
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---------- zones (transport hubs) ---------- */
+const HUB={
+  TPE:{en:"Taipei Main",vi:"Taipei Main",lat:25.0478,lng:121.5170},
+  HSR:{en:"Taichung HSR",vi:"HSR Đài Trung",lat:24.1117,lng:120.6158},
+  SML:{en:"Sun Moon Lake (Shuishe)",vi:"Hồ Nhật Nguyệt (Thủy Xã)",lat:23.8644,lng:120.9120},
+  PULI:{en:"Puli bus station",vi:"Bến xe Phố Lý",lat:23.9636,lng:120.9692},
+  QJ:{en:"Qingjing (國民賓館 stop)",vi:"Thanh Cảnh (trạm 國民賓館)",lat:24.0441,lng:121.1559},
+  HH:{en:"Wuling",vi:"Vũ Lĩnh",lat:24.1371,lng:121.2761},
+  TK:{en:"Tianxiang",vi:"Thiên Tường",lat:24.1825,lng:121.4940},
+  HL:{en:"Hualien Station",vi:"Ga Hoa Liên",lat:23.9940,lng:121.6009}
+};
+const ZONE_NAME={SML:{en:"Sun Moon Lake",vi:"Hồ Nhật Nguyệt"},QJ:{en:"Qingjing",vi:"Thanh Cảnh"},HH:{en:"Hehuanshan",vi:"Hợp Hoan Sơn"},PULI:{en:"Puli",vi:"Phố Lý"},TK:{en:"Taroko gorge",vi:"Hẻm núi Taroko"},HL:{en:"Hualien",vi:"Hoa Liên"},SLEEP:{en:"Sleep (ends the day)",vi:"Ngủ đêm (kết thúc ngày)"}};
+
+/* ---------- places ---------- */
+const PL=[
+  {id:"sml_bike",z:"SML",en:"Lakeside bike path to Xiangshan",vi:"Đạp xe ven hồ đến Hướng Sơn",h:"向山自行車道",lat:23.8521,lng:120.9021,min:90,fee:150,feeNote:{en:"bike ~150",vi:"thuê xe ~150"}},
+  {id:"sml_boat",z:"SML",en:"Boat: Shuishe → Xuanguang → Ita Thao",vi:"Thuyền: Thủy Xã → Huyền Quang → Y Đạt Thiệu",h:"日月潭遊湖船",lat:23.8521,lng:120.9137,min:90,fee:300,open:["09:00","17:00"]},
+  {id:"sml_rope",z:"SML",en:"Ropeway (lake views)",vi:"Cáp treo (ngắm toàn hồ)",h:"日月潭纜車",lat:23.8562,lng:120.9429,min:75,fee:420,open:["10:00","16:30"]},
+  {id:"sml_itathao",z:"SML",en:"Ita Thao old street",vi:"Phố cổ Y Đạt Thiệu",h:"伊達邵老街",lat:23.8471,lng:120.9337,min:45,fee:0},
+  {id:"sml_cien",z:"SML",en:"Ci'en Pagoda",vi:"Tháp Từ Ân",h:"慈恩塔",lat:23.8420,lng:120.9208,min:60,fee:0,note:{en:"~20 min uphill walk",vi:"đi bộ lên dốc ~20 phút"}},
+  {id:"qj_grass",z:"QJ",en:"Green Green Grassland",vi:"Thảo nguyên Thanh Cảnh",h:"青青草原",lat:24.0573,lng:121.1624,min:240,fee:270,open:["08:00","17:00"],note:{en:"sheep show Sat/Sun 09:30, 14:30 · horse show daily 10:45, 15:45 · ~15–20 min walk from the 國民賓館 bus stop (estimate)",vi:"show cừu T7/CN 09:30, 14:30 · show ngựa hằng ngày 10:45, 15:45 · đi bộ ~15–20 phút từ trạm bus 國民賓館 (ước tính)"}},
+  {id:"qj_sky",z:"QJ",en:"Qingjing Skywalk",vi:"Cầu đi bộ trên cao Thanh Cảnh",h:"高空觀景步道",lat:24.0480,lng:121.1590,min:45,fee:0,note:{en:"grassland-end entrance closed on weekdays",vi:"cổng phía thảo nguyên đóng ngày thường"}},
+  {id:"hh_sunrise",z:"HH",en:"Sunrise at Wuling / Songxue Lodge",vi:"Bình minh ở Vũ Lĩnh / Tùng Tuyết Lâu",h:"武嶺日出",lat:24.1390,lng:121.2810,min:70,fee:0,sunrise:true,note:{en:"sunrise ~06:10 · ~0°C",vi:"mặt trời mọc ~06:10 · ~0°C"}},
+  {id:"hh_wuling",z:"HH",en:"Wuling, 3,275 m",vi:"Vũ Lĩnh, 3.275 m",h:"武嶺",lat:24.1371,lng:121.2761,min:20,fee:0},
+  {id:"hh_shimen",z:"HH",en:"Shimen Mountain (easy)",vi:"Thạch Môn Sơn (dễ)",h:"石門山",lat:24.1524,lng:121.2846,min:60,fee:0},
+  {id:"hh_main",z:"HH",en:"Hehuan Main Peak",vi:"Chủ Phong",h:"合歡主峰",lat:24.1426,lng:121.2712,min:120,fee:0},
+  {id:"hh_east",z:"HH",en:"Hehuan East Peak (steep)",vi:"Đông Phong (dốc)",h:"合歡東峰",lat:24.1357,lng:121.2811,min:150,fee:0,note:{en:"stairs all the way, trailhead behind Songxue Lodge",vi:"toàn bậc thang, lối lên sau Tùng Tuyết Lâu"}},
+  {id:"hh_jianshan",z:"HH",en:"Hehuan Jianshan (short, steep)",vi:"Hợp Hoan Tiêm Sơn (ngắn, dốc)",h:"合歡尖山",lat:24.1444,lng:121.2836,min:40,fee:0,note:{en:"next to the visitor center, ropes on one side",vi:"cạnh trung tâm du khách, một phía có dây bám"}},
+  {id:"hh_xfk",z:"HH",en:"Xiaofengkou viewpoint",vi:"Điểm ngắm Tiểu Phong Khẩu",h:"小風口",lat:24.1628,lng:121.2881,min:20,fee:0},
+  {id:"puli_paper",z:"PULI",en:"Paper Dome",vi:"Nhà thờ giấy",h:"紙教堂",lat:23.9414,lng:120.9271,min:60,fee:70,open:["09:30","17:00"],closed:[3,4],note:{en:"closed Wed/Thu · taxi ~10 min from Puli",vi:"nghỉ T4/T5 · taxi ~10 phút từ Phố Lý"}},
+  {id:"puli_winery",z:"PULI",en:"Puli Winery",vi:"Nhà máy rượu Phố Lý",h:"埔里酒廠",lat:23.9688,lng:120.9602,min:45,fee:0,open:["09:00","17:00"]},
+  {id:"tk_tianxiang",z:"TK",en:"Tianxiang (temple, pagoda)",vi:"Thiên Tường (đền, chùa)",h:"天祥",lat:24.1825,lng:121.4940,min:30,fee:0},
+  {id:"hl_taroko",z:"HL",en:"Taroko Arch & Visitor Center",vi:"Cổng Taroko & Visitor Center",h:"太魯閣牌樓",lat:24.1580,lng:121.6220,min:40,fee:0},
+  {id:"hl_qingshui",z:"HL",en:"Qingshui Cliff",vi:"Vách Thanh Thủy",h:"清水斷崖",lat:24.2104,lng:121.6792,min:40,fee:0},
+  {id:"hl_qixingtan",z:"HL",en:"Qixingtan Beach (by bike)",vi:"Thất Tinh Đàm (đạp xe)",h:"七星潭",lat:24.0258,lng:121.6323,min:120,fee:100,feeNote:{en:"bike ~100",vi:"thuê xe ~100"}},
+  {id:"s_qj",z:"QJ",sleep:true,en:"Sleep in Qingjing",vi:"Ngủ ở Thanh Cảnh",h:"清境",lat:24.0441,lng:121.1559,dbl:2400,quad:3300,note:{en:"double ~2,000–3,000, quad ~2,500–4,000 per room",vi:"phòng đôi ~2.000–3.000, phòng 4 ~2.500–4.000 mỗi phòng"}},
+  {id:"s_puli",z:"PULI",sleep:true,en:"Sleep in Puli",vi:"Ngủ ở Phố Lý",h:"埔里",lat:23.9660,lng:120.9670,dbl:1200,quad:1700},
+  {id:"s_sml",z:"SML",sleep:true,en:"Sleep at Sun Moon Lake",vi:"Ngủ ở Hồ Nhật Nguyệt",h:"日月潭",lat:23.8660,lng:120.9150,dbl:2600,quad:3900},
+  {id:"s_hl",z:"HL",sleep:true,en:"Sleep in Hualien",vi:"Ngủ ở Hoa Liên",h:"花蓮",lat:23.9940,lng:121.6009,dbl:1200,quad:1700}
+];
+const P=Object.fromEntries(PL.map(p=>[p.id,p]));
+const GROUPS=["SML","QJ","HH","PULI","TK","HL"];
+
+/* ---------- transport between zones ----------
+   pp = NT$ per person, car = NT$ per vehicle (split by group), deps = fixed departures, freq = [first,last,every min] */
+const M={
+  hsr:{en:"HSR",vi:"HSR"},train:{en:"Train",vi:"Tàu"},bus:{en:"Bus",vi:"Bus"},shuttle:{en:"Shuttle",vi:"Xe đón"},
+  taxi:{en:"Taxi",vi:"Taxi"},car:{en:"Private car",vi:"Xe thuê"},walk:{en:"Walk",vi:"Đi bộ"},local:{en:"Local",vi:"Nội vùng"}
+};
+const E={
+  "TPE>HSR":[{id:"hsr",m:"hsr",en:"THSR Taipei → Taichung",vi:"HSR Taipei → Đài Trung",min:50,pp:700,freq:["06:26","22:30",15]}],
+  "HSR>TPE":[{id:"hsr",m:"hsr",en:"THSR Taichung → Taipei",vi:"HSR Đài Trung → Taipei",min:55,pp:700,freq:["06:00","23:03",15]}],
+  "TPE>HL":[{id:"tra",m:"train",en:"TRA express → Hualien",vi:"Tàu Tự Cường → Hoa Liên",min:140,pp:583,deps:["06:05","06:30","07:20","07:55","08:43","09:25","09:45","10:53","12:30","14:30","16:30","18:30"],book:1,note:{en:"east-coast trains sell out",vi:"tuyến phía Đông hay hết vé"}}],
+  "HL>TPE":[{id:"tra",m:"train",en:"TRA express → Taipei",vi:"Tàu Tự Cường → Taipei",min:145,pp:583,deps:["07:00","09:00","11:00","13:00","15:00","16:45","17:23","17:43","18:15","18:32","19:06","19:19","20:36"],book:1,note:{en:"evening trains sell out first",vi:"tàu tối hết vé sớm nhất"}}],
+  "HSR>SML":[
+    {id:"b6670b",m:"bus",en:"Bus 6670B direct",vi:"Bus 6670B đi thẳng",min:80,pp:166,deps:["07:45","07:55","08:25","08:45","09:45","10:45","11:45","12:45","13:45","14:45","15:45","16:45"],book:1,note:{en:"seat booking required (ntbus.welcometw.com)",vi:"bắt buộc đặt chỗ (ntbus.welcometw.com)"}},
+    {id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:70,car:1800,est:1}],
+  "SML>HSR":[{id:"b6670",m:"bus",en:"Bus 6670",vi:"Bus 6670",min:85,pp:166,freq:["07:00","19:25",60],est:1},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:70,car:1800,est:1}],
+  "HSR>PULI":[{id:"b6670",m:"bus",en:"Bus 6670 (1F, Exit 5, platform 3)",vi:"Bus 6670 (tầng 1, cửa 5, bến 3)",min:50,pp:97,freq:["07:35","22:10",25],note:{en:"Sat evening: 20:35, 20:40, 21:10, 21:35, last 22:10 (late runs are extra \"加\" runs, confirm 049-2984031)",vi:"Tối T7: 20:35, 20:40, 21:10, 21:35, chuyến cuối 22:10 (các chuyến muộn là chuyến tăng cường \"加\", gọi 049-2984031 xác nhận)"}},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:50,car:1500,est:1}],
+  "PULI>HSR":[{id:"b6670",m:"bus",en:"Bus 6670",vi:"Bus 6670",min:50,pp:97,freq:["06:00","20:00",30],note:{en:"last 20:00 Mon–Thu, 20:30 Fri–Sun",vi:"chuyến cuối 20:00 T2–T5, 20:30 T6–CN"}},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:50,car:1500,est:1}],
+  "SML>PULI":[{id:"b6670ad",m:"bus",en:"Bus 6670A/D",vi:"Bus 6670A/D",min:45,pp:60,deps:["08:25","09:25","10:25","11:25","12:25","13:25","14:25","15:10","16:10","17:10","18:25","19:25"]},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:30,car:700,est:1}],
+  "PULI>SML":[{id:"b6670",m:"bus",en:"Bus 6670",vi:"Bus 6670",min:40,pp:60,freq:["07:00","19:00",60],est:1},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:30,car:700,est:1}],
+  "PULI>QJ":[{id:"b6659",m:"bus",en:"Bus 6659/6664",vi:"Bus 6659/6664",min:70,pp:125,deps:["06:00","06:40","06:55","07:10","08:35","09:50","10:20","10:35","12:35","14:00","16:35"],note:{en:"16:35 is the last bus",vi:"16:35 là chuyến cuối"}},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:40,car:1150,est:1}],
+  "QJ>PULI":[{id:"b6664",m:"bus",en:"Bus 6664/6659",vi:"Bus 6664/6659",min:65,pp:125,deps:["11:10","12:10","13:10","13:40","14:10","15:10","16:50","17:20","18:25"]},{id:"taxi",m:"taxi",en:"Taxi",vi:"Taxi",min:40,car:1150,est:1}],
+  "SML>QJ":[{id:"taxi",m:"taxi",en:"Taxi (no direct bus)",vi:"Taxi (không có bus thẳng)",min:60,car:2250,est:1}],
+  "QJ>SML":[{id:"taxi",m:"taxi",en:"Taxi (no direct bus)",vi:"Taxi (không có bus thẳng)",min:60,car:2250,est:1}],
+  "QJ>HH":[
+    {id:"shuttle",m:"shuttle",en:"Sunrise shuttle (OKBUS)",vi:"Xe đón bình minh (OKBUS)",min:50,pp:400,deps:["04:30"],sunriseOnly:1,book:1,note:{en:"round trip, brings you back ~07:30 · 049-2801399",vi:"khứ hồi, chở về ~07:30 · 049-2801399"}},
+    {id:"b6658a",m:"bus",en:"Bus 6658A",vi:"Bus 6658A",min:47,pp:78,deps:["08:20","11:10","14:30"],book:1,note:{en:"book on ntbus.welcometw.com, closes Fri 12:00",vi:"đặt trên ntbus.welcometw.com, đóng 12:00 thứ Sáu"}},
+    {id:"taxi",m:"taxi",en:"Taxi / private car",vi:"Taxi / xe thuê",min:45,car:1500,est:1,note:{en:"Sat/Sun 00:00–08:00 on 翠峰–大禹嶺: cars need ≥3 people (2 + driver = 3; confirm the driver counts when booking)",vi:"T7/CN 00:00–08:00 đoạn 翠峰–大禹嶺: xe phải có ≥3 người (2 người + tài xế = 3; khi đặt xe hỏi lại có tính tài xế không)"}}],
+  "PULI>HH":[{id:"car",m:"car",en:"Private car / taxi, pre-booked",vi:"Xe thuê / taxi đặt trước",min:100,car:2600,est:1,note:{en:"Sat/Sun 00:00–08:00 on 翠峰–大禹嶺: cars need ≥3 people (2 + driver = 3; confirm the driver counts when booking)",vi:"T7/CN 00:00–08:00 đoạn 翠峰–大禹嶺: xe phải có ≥3 người (2 người + tài xế = 3; khi đặt xe hỏi lại có tính tài xế không)"}}],
+  "HH>PULI":[{id:"car",m:"car",en:"Private car / taxi back to Puli",vi:"Xe thuê / taxi về Phố Lý",min:90,car:2600,est:1}],
+  "HH>HSR":[{id:"car",m:"car",en:"Private car to Taichung HSR",vi:"Xe thuê về ga HSR Đài Trung",min:150,car:3800,est:1}],
+  "HH>QJ":[
+    {id:"shuttle",m:"shuttle",en:"Shuttle back",vi:"Xe đón chở về",min:45,pp:0,deps:["06:45"],returnOnly:1},
+    {id:"b6658a",m:"bus",en:"Bus 6658A (from Wuling)",vi:"Bus 6658A (từ Vũ Lĩnh)",min:55,pp:95,deps:["09:48","12:38","15:58"],book:1,note:{en:"seats Sun 22/11 (checked 18/11): 09:40 → 18, 12:30 → FULL, 15:50 → 3 left. Board at Xiaofengkou 15:50 (first stop).",vi:"chỗ trống CN 22/11 (tra 18/11): 09:40 còn 18, 12:30 HẾT, 15:50 còn 3. Lên xe ở Tiểu Phong Khẩu 15:50 (trạm đầu)."}},
+    {id:"taxi",m:"taxi",en:"Taxi (pre-book, scarce)",vi:"Taxi (phải hẹn trước, rất ít xe)",min:45,car:1500,est:1}],
+  "HH>TK":[{id:"car",m:"car",en:"Private car via Hwy 8",vi:"Xe thuê theo Hwy 8",min:100,car:3500,freq:["06:30","15:00",15],est:1,note:{en:"must enter Guanyuan–Tianxiang before 16:30; no signal ~1 h",vi:"phải vào đoạn Quan Nguyên–Thiên Tường trước 16:30; ~1 tiếng mất sóng"}}],
+  "TK>HH":[{id:"car",m:"car",en:"Private car via Hwy 8",vi:"Xe thuê theo Hwy 8",min:100,car:3500,freq:["06:30","15:00",15],est:1}],
+  "TK>HL":[{id:"car",m:"car",en:"Private car through Taroko",vi:"Xe thuê qua Taroko",min:60,car:1500,deps:["06:30","07:00","07:30","12:00","12:30","15:00","17:00","17:30"],est:1,note:{en:"leaves only in release windows",vi:"chỉ đi được trong khung giờ cho xe qua"}}],
+  "HL>TK":[{id:"car",m:"car",en:"Private car through Taroko",vi:"Xe thuê qua Taroko",min:60,car:1500,deps:["05:50","06:20","06:50","07:20","09:30","11:30","12:00","14:30","16:30"],est:1,note:{en:"timed to reach the checkpoint in a release window",vi:"canh giờ để tới trạm kiểm soát đúng khung"}}]
+};
+const LOCAL={
+  SML:{m:"local",en:"Walk / boat / lake bus",vi:"Đi bộ / thuyền / bus quanh hồ",min:15,pp:0},
+  QJ:{m:"walk",en:"Walk",vi:"Đi bộ",min:10,pp:0},
+  HH:{m:"walk",en:"Walk along Hwy 14甲",vi:"Đi bộ dọc đường 14甲",min:20,pp:0},
+  PULI:{m:"taxi",en:"Taxi",vi:"Taxi",min:12,car:200},
+  TK:{m:"walk",en:"Walk",vi:"Đi bộ",min:10,pp:0},
+  HL:{m:"taxi",en:"Taxi / bike",vi:"Taxi / xe đạp",min:25,car:350}
+};
+const PRESETS={
+  G:{sel:["s_puli","hh_sunrise","hh_main","qj_grass"],date:"2026-11-21",start1:"18:15",startN:"07:30"},
+  G3:{sel:["s_puli","hh_sunrise","hh_main","qj_grass","s_qj","sml_bike","sml_boat","sml_rope"],date:"2026-11-21",start1:"18:15",startN:"08:00"},
+  F:{sel:["s_puli","hh_sunrise","hh_main","hh_shimen","hh_east","hh_jianshan","hh_xfk","s_qj","qj_grass","qj_sky"],date:"2026-11-21",start1:"18:15",startN:"08:00"},
+  P:{sel:["s_puli","hh_sunrise","hh_main","hh_shimen","hh_east","hh_jianshan","hh_xfk"],date:"2026-11-21",start1:"18:15",startN:"07:30"},
+  D:{sel:["sml_bike","sml_boat","sml_rope","s_qj","hh_sunrise","qj_grass","puli_paper","puli_winery"],date:"2026-11-22",start1:"06:15",startN:"07:30"},
+  A:{sel:["hl_qixingtan","hl_taroko","hl_qingshui","s_hl","tk_tianxiang","hh_shimen","hh_wuling","hh_main"],date:"2026-11-22",start1:"07:00",startN:"05:45"}
+};
+
+/* ---------- state ---------- */
+let S={sel:PRESETS.F.sel.slice(),group:2,date:"2026-11-21",start1:"18:15",startN:"08:00",pref:"cost",ov:{}};
+try{const s=JSON.parse(localStorage.getItem("picker-state4")||"null");if(s&&Array.isArray(s.sel))S={...S,...s,ov:{}};const l=localStorage.getItem("hh-lang");if(l==="vi"||l==="en")LANG=l;}catch(e){}
+const save=()=>{try{localStorage.setItem("picker-state4",JSON.stringify({...S,ov:undefined}));localStorage.setItem("hh-lang",LANG);}catch(e){}};
+
+const lodging=p=>Math.round((S.group<=2?p.dbl:p.quad*Math.ceil(S.group/4))/Math.max(1,S.group));
+const perPerson=o=>o.pp!=null?o.pp:(o.car?o.car/Math.max(1,S.group):0);
+function nextDep(o,t){
+  if(o.deps){const d=o.deps.map(T).find(x=>x>=t);return d==null?null:d;}
+  if(o.freq){const f=T(o.freq[0]),l=T(o.freq[1]),e=o.freq[2];let d=t<=f?f:f+Math.ceil((t-f)/e)*e;return d>l?null:d;}
+  return t;
+}
+function weight(opts){const os=opts.filter(o=>!o.sunriseOnly&&!o.returnOnly);return Math.min(...os.map(o=>S.pref==="cost"?perPerson(o)+o.min/50:o.min+perPerson(o)/500));}
+function route(a,b){
+  if(a===b)return[a];
+  const dist={},prev={},Q=new Set(Object.keys(HUB));for(const k of Q)dist[k]=Infinity;dist[a]=0;
+  while(Q.size){let u=null;for(const k of Q)if(u===null||dist[k]<dist[u])u=k;Q.delete(u);if(u===b||dist[u]===Infinity)break;
+    for(const key in E){const[x,y]=key.split(">");if(x!==u)continue;const w=weight(E[key])+30;if(dist[u]+w<dist[y]){dist[y]=dist[u]+w;prev[y]=u;}}}
+  if(dist[b]===Infinity)return null;const p=[b];while(p[0]!==a)p.unshift(prev[p[0]]);return p;
+}
+function pick(opts,t,ctx,key){
+  const cand=opts.filter(o=>(!o.sunriseOnly||(ctx.toSunrise&&ctx.fromQJ))&&(!o.returnOnly||ctx.shuttle)).map(o=>({o,dep:nextDep(o,t)}));
+  const ov=S.ov[key];if(ov){const c=cand.find(c=>c.o.id===ov);if(c)return{...c,list:cand,none:c.dep==null};}
+  const ok=cand.filter(c=>c.dep!=null);const pool=ok.length?ok:cand;
+  const score=c=>{const arr=(c.dep??t)+c.o.min;const late=ctx.toSunrise&&arr>T("06:05")?1e7:0;return late+(S.pref==="cost"?perPerson(c.o)*10+arr/10:arr*10+perPerson(c.o)/10);};
+  pool.sort((x,y)=>score(x)-score(y));return{...pool[0],list:cand,none:!ok.length};
+}
+
+/* ---------- plan computation ---------- */
+function compute(){
+  const wd0=new Date(S.date+"T00:00:00").getDay();
+  const out={days:[],cost:{tr:0,tk:0,lg:0},warn:0,end:null,draw:[]};
+  let day={n:1,rows:[]};out.days.push(day);
+  let t=T(S.start1),prev={hub:"TPE",lat:HUB.TPE.lat,lng:HUB.TPE.lng,start:true},shuttle=false;
+  day.rows.push({kind:"start",t,name:{en:"Taipei Main Station",vi:"Taipei Main Station"}});
+  const seq=[...S.sel.map(id=>P[id]).filter(Boolean),{end:true,z:"TPE",lat:HUB.TPE.lat,lng:HUB.TPE.lng}];
+  let stopNo=0;
+  seq.forEach((to,li)=>{
+    const toSunrise=!!to.sunrise;
+    if(prev.sleep){
+      day={n:day.n+1,rows:[]};out.days.push(day);
+      t=toSunrise?(prev.z==="QJ"||prev.z==="HH"?T("04:30"):T("04:00")):T(S.startN);
+      day.rows.push({kind:"start",t,name:prev});
+    }
+    const fromZ=prev.hub||prev.z, toZ=to.z;
+    if(fromZ===toZ){
+      if(!(prev.sleep&&prev.z===to.z&&Math.abs(prev.lat-to.lat)<0.002)){
+        const o=LOCAL[toZ]||{m:"walk",en:"Walk",vi:"Đi bộ",min:10,pp:0};
+        const c=perPerson(o);out.cost.tr+=c;
+        day.rows.push({kind:"hop",o,dep:t,arr:t+o.min,wait:0,cost:c,list:null});
+        out.draw.push({a:[prev.lat,prev.lng],b:[to.lat,to.lng],m:o.m,d:day.n});
+        t+=o.min;
+      }
+    }else{
+      const savedPref=S.pref;if(toSunrise)S.pref="time"; // sunrise: fastest feasible way up
+      const path=route(fromZ,toZ);S.pref=savedPref;
+      if(!path){day.rows.push({kind:"warn",text:{en:"No connection found",vi:"Không tìm được đường đi"}});out.warn++;}
+      else for(let h=0;h<path.length-1;h++){
+        const a=path[h],b=path[h+1],key=`${li}.${h}`;
+        const ch=pick(E[a+">"+b],t,{toSunrise:toSunrise&&b===toZ,fromQJ:a==="QJ"&&prev.sleep&&prev.z==="QJ",shuttle},key);
+        const dep=ch.dep??t,arr=dep+ch.o.min,c=perPerson(ch.o);
+        if(ch.o.id==="shuttle"&&a==="QJ")shuttle=true;
+        out.cost.tr+=c;if(ch.none)out.warn++;
+        day.rows.push({kind:"hop",o:ch.o,dep,arr,wait:dep-t,cost:c,list:ch.list,key,none:ch.none,from:a,to:b});
+        const pa=h===0?[prev.lat,prev.lng]:[HUB[a].lat,HUB[a].lng],pb=h===path.length-2?[to.lat,to.lng]:[HUB[b].lat,HUB[b].lng];
+        out.draw.push({a:pa,b:pb,m:ch.o.m,d:day.n});
+        t=arr;
+      }
+    }
+    if(to.end){day.rows.push({kind:"end",t});out.end=t;return;}
+    stopNo++;
+    const wd=(wd0+day.n-1)%7;const warns=[];
+    let arrive=t,start=t;
+    if(to.open){const o=T(to.open[0]),c=T(to.open[1]);if(start<o)start=o;if(start+ (to.min||0)>c)warns.push({en:`closes ${to.open[1]}`,vi:`đóng cửa lúc ${to.open[1]}`});}
+    if(to.closed&&to.closed.includes(wd))warns.push({en:"closed on this weekday",vi:"nghỉ vào thứ này"});
+    if(to.sunrise&&arrive>T("06:10"))warns.push({en:"too late for sunrise (~06:10)",vi:"không kịp bình minh (~06:10)"});
+    if(to.id==="qj_grass"&&wd!==0&&wd!==6)warns.push({en:"no sheep show today (weekends only)",vi:"hôm nay không có show cừu (chỉ T7/CN)"});
+    if(to.sleep&&arrive>T("22:30"))warns.push({en:"arriving very late",vi:"đến nơi rất muộn"});
+    out.warn+=warns.length;
+    const leave=to.sleep?start:start+(to.min||0);
+    if(to.sleep)out.cost.lg+=lodging(to);else out.cost.tk+=to.fee||0;
+    day.rows.push({kind:"stop",p:to,no:stopNo,arrive,start,leave,warns,idx:li});
+    t=leave;prev={...to};
+  });
+  // combo: boat + ropeway -> pass A NT$610 (includes lake bus)
+  if(S.sel.includes("sml_boat")&&S.sel.includes("sml_rope")){out.cost.tk-=110;out.combo=true;}
+  return out;
+}
+
+/* ---------- map ---------- */
+const COAST=[[23.5,120.1],[23.9,120.32],[24.1,120.43],[24.27,120.52],[24.45,120.63],[24.6,120.75],[24.75,120.88],[24.88,120.95],[25.0,121.05],[25.08,121.2],[25.12,121.35],[25.18,121.42],[25.25,121.48],[25.29,121.55],[25.24,121.65],[25.15,121.74],[25.13,121.82],[25.02,121.95],[25.0,122.0],[24.85,121.83],[24.7,121.82],[24.6,121.86],[24.45,121.8],[24.3,121.75],[24.2,121.69],[24.1,121.635],[24.03,121.625],[23.98,121.62],[23.85,121.57],[23.6,121.5],[23.3,121.4],[23.3,120.1]];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const ns="http://www.w3.org/2000/svg";const map=document.getElementById("map");
+function el(t,a,txt){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;map.appendChild(e);return e;}
+const DAYC=d=>css(["--d1","--d2","--d3"][(d-1)%3]);
+function drawMap(plan){
+  const pts=[[HUB.TPE.lat,HUB.TPE.lng],...plan.draw.flatMap(s=>[s.a,s.b])];
+  let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
+  const k=Math.cos(24.3*Math.PI/180);let w=(lo1-lo0)*k,h=la1-la0;const pad=Math.max(w,h)*0.08+0.02;la0-=pad;la1+=pad;lo0-=pad/k;lo1+=pad/k;
+  w=(lo1-lo0)*k;h=la1-la0;if(h/w>1.1){const c=(lo0+lo1)/2,nw=h/1.1/k;lo0=c-nw/2;lo1=c+nw/2;w=(lo1-lo0)*k;}if(h/w<0.5){const c=(la0+la1)/2;h=w*0.5;la0=c-h/2;la1=c+h/2;}
+  const W=700,s=W/w,H=Math.round(h*s);const f=(lat,lng)=>[(lng-lo0)*k*s,(la1-lat)*s];
+  map.setAttribute("viewBox",`0 0 ${W} ${H}`);map.innerHTML="";
+  el("rect",{x:0,y:0,width:W,height:H,fill:css("--sea")});
+  el("path",{d:"M"+COAST.map(([a,b])=>f(a,b).map(n=>n.toFixed(1)).join(",")).join("L")+"Z",fill:css("--land"),stroke:css("--line"),"stroke-width":1.5});
+  const dash={hsr:"14 5",train:"9 5",bus:"6 4",shuttle:"6 4",taxi:"",car:"",walk:"2 5",local:"2 5"};
+  plan.draw.forEach(sg=>{const[a,b]=[f(...sg.a),f(...sg.b)];el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:DAYC(sg.d),"stroke-width":3,"stroke-dasharray":dash[sg.m]||"","stroke-linecap":"round",opacity:.9});});
+  const [tx,ty]=f(HUB.TPE.lat,HUB.TPE.lng);
+  el("circle",{cx:tx,cy:ty,r:7,fill:css("--ink"),stroke:css("--surface"),"stroke-width":2});
+  el("text",{x:tx+11,y:ty+4,"font-size":13,"font-weight":700,fill:css("--ink"),"font-family":"Be Vietnam Pro,sans-serif","paint-order":"stroke",stroke:css("--land"),"stroke-width":3},"Taipei");
+  const seen={};
+  plan.days.forEach(d=>d.rows.filter(r=>r.kind==="stop").forEach(r=>{
+    let[x,y]=f(r.p.lat,r.p.lng);const key=Math.round(x/14)+","+Math.round(y/14);const n=seen[key]=(seen[key]||0)+1;if(n>1){x+=(n-1)*15;}
+    el("circle",{cx:x,cy:y,r:9,fill:r.p.sleep?css("--stay"):DAYC(d.n),stroke:css("--surface"),"stroke-width":2});
+    el("text",{x,y:y+4,"text-anchor":"middle","font-size":11,"font-weight":800,fill:"#fff","font-family":"Be Vietnam Pro,sans-serif"},r.no);
+  }));
+  document.getElementById("legend").innerHTML=plan.days.map(d=>`<span><i class="sw" style="border-color:${DAYC(d.n)}"></i>${LANG==="vi"?"Ngày":"Day"} ${d.n}</span>`).join("")+
+    `<span>${LANG==="vi"?"━ taxi/xe thuê · ╌ bus/xe đón · ╍ tàu/HSR · ┈ đi bộ":"━ taxi/car · ╌ bus/shuttle · ╍ train/HSR · ┈ walk"}</span><span>${LANG==="vi"?"Sơ đồ vị trí, không thay bản đồ thật":"Schematic, not a road map"}</span>`;
+}
+
+/* ---------- render ---------- */
+const UI={
+  tr:{en:"Transport",vi:"Đi lại"},tk:{en:"Tickets",vi:"Vé tham quan"},lg:{en:"Lodging",vi:"Chỗ ngủ"},tot:{en:"Total / person",vi:"Tổng / người"},back:{en:"Back in Taipei",vi:"Về tới Taipei"},
+  day:{en:"Day",vi:"Ngày"},wait:{en:"wait",vi:"chờ"},book:{en:"book ahead",vi:"đặt trước"},est:{en:"estimate",vi:"ước tính"},
+  none:{en:"No departure left today. Pick another option.",vi:"Hôm nay hết chuyến. Chọn cách khác."},
+  empty:{en:"Tap places on the left to build your route.",vi:"Bấm chọn các điểm bên trái để tạo lộ trình."},
+  combo:{en:"Boat + ropeway: buy pass A基本款 (NT$610, also covers the lake bus) and save ~NT$110.",vi:"Thuyền + cáp treo: mua vé combo A基本款 (610 NTD, gồm cả bus quanh hồ), rẻ hơn ~110 NTD."},
+  pp:{en:"/person",vi:"/người"},car:{en:"/car",vi:"/xe"},
+  wk:{en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],vi:["CN","T2","T3","T4","T5","T6","T7"]}
+};
+const n0=v=>Math.round(v).toLocaleString(LANG==="vi"?"vi-VN":"en-US");
+function renderPicker(){
+  const html=GROUPS.map(g=>`<div class="group-h">${esc(L(ZONE_NAME[g]))}</div>`+PL.filter(p=>p.z===g&&!p.sleep).map(btn).join("")).join("")+
+    `<div class="group-h">${esc(L(ZONE_NAME.SLEEP))}</div>`+PL.filter(p=>p.sleep).map(btn).join("");
+  document.getElementById("picker").innerHTML=html;
+  document.querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.id;const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else S.sel.push(id);S.ov={};render();}));
+}
+function btn(p){const i=S.sel.indexOf(p.id);const on=i>=0;
+  const sub=p.sleep?`~NT$${n0(lodging(p))}${L(UI.pp)}`:`${dur(p.min)}${p.fee?` · NT$${n0(p.fee)}`:""}`;
+  return `<button class="pick${p.sleep?" sleep":""}" data-id="${p.id}" aria-pressed="${on}"><span class="box">${on?i+1:""}</span><span><span class="nm">${esc(L(p))}</span><br><span class="sub han">${esc(p.h)}</span></span><span class="dur">${esc(sub)}</span></button>`;}
+function render(){
+  document.documentElement.setAttribute("data-lang",LANG);document.documentElement.lang=LANG;
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  document.querySelectorAll("[data-pref]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pref===S.pref));
+  ["group","date","start1","startN"].forEach(id=>{const e=document.getElementById(id);if(e.value!==String(S[id]))e.value=S[id];});
+  renderPicker();
+  const plan=compute();
+  const tot=plan.cost.tr+plan.cost.tk+plan.cost.lg;
+  document.getElementById("sum").innerHTML=[["tr",plan.cost.tr],["tk",plan.cost.tk],["lg",plan.cost.lg]].map(([k,v])=>`<div><div class="k">${L(UI[k])}</div><div class="v">${n0(v)}</div></div>`).join("")+
+    `<div><div class="k">${L(UI.back)}</div><div class="v">${plan.end!=null?F(plan.end):"–"}</div></div><div class="total"><div class="k">${L(UI.tot)}</div><div class="v">NT$${n0(tot)}</div></div>`;
+  drawMap(plan);
+  const wd0=new Date(S.date+"T00:00:00").getDay();const dt=new Date(S.date+"T00:00:00");
+  let html="";
+  if(!S.sel.length){document.getElementById("it").innerHTML=`<div class="it"><div class="empty">${L(UI.empty)}</div></div>`;save();return;}
+  plan.days.forEach(d=>{
+    const dd=new Date(dt);dd.setDate(dt.getDate()+d.n-1);
+    html+=`<div class="it" style="margin-bottom:12px"><div class="dayh"><i style="background:${DAYC(d.n)}"></i>${L(UI.day)} ${d.n} · ${L(UI.wk)[(wd0+d.n-1)%7]} ${dd.getDate()}/${dd.getMonth()+1}</div>`;
+    d.rows.forEach(r=>{
+      if(r.kind==="start")html+=`<div class="row"><time>${F(r.t)}</time><div><b>${esc(L(r.name))}</b></div></div>`;
+      else if(r.kind==="end")html+=`<div class="row"><time>${F(r.t)}</time><div><b>Taipei Main Station</b> <span class="muted">· ${LANG==="vi"?"kết thúc":"end"}</span></div></div>`;
+      else if(r.kind==="warn")html+=`<div class="row"><time></time><div class="warn">${esc(L(r.text))}</div></div>`;
+      else if(r.kind==="hop"){
+        const o=r.o;const cost=o.pp!=null?(o.pp?`NT$${n0(o.pp)}${L(UI.pp)}`:""):(o.car?`~NT$${n0(o.car)}${L(UI.car)}`:"");
+        const opts=r.list&&r.list.length>1?`<div class="opts">${r.list.map(c=>`<button data-key="${r.key}" data-opt="${c.o.id}" aria-pressed="${c.o.id===o.id}" ${c.dep==null?"disabled":""}>${esc(L(M[c.o.m]))} · ${dur(c.o.min)}${c.dep!=null&&c.o.deps||c.o.freq?` · ${c.dep!=null?F(c.dep):"–"}`:""} · ${c.o.pp!=null?(c.o.pp?n0(c.o.pp):"0"):("~"+n0(perPerson(c.o)))}</button>`).join("")}</div>`:"";
+        html+=`<div class="row hop"><time>${F(r.dep)}–${F(r.arr)}</time><div><div class="main"><span class="mode">${esc(L(M[o.m]))}</span><span>${esc(L(o))}</span>${cost?`<span class="muted">${cost}</span>`:""}${r.wait>0?`<span class="muted">· ${L(UI.wait)} ${dur(r.wait)}</span>`:""}${o.book?`<span class="tag">${L(UI.book)}</span>`:""}${o.est?`<span class="tag">${L(UI.est)}</span>`:""}</div>${o.note?`<div class="note">${esc(L(o.note))}</div>`:""}${r.none?`<div class="warn">${L(UI.none)}</div>`:""}${opts}</div></div>`;
+      }else if(r.kind==="stop"){
+        const p=r.p;const color=p.sleep?"var(--stay)":DAYC(d.n);
+        const time=p.sleep?F(r.arrive):`${F(r.start)}–${F(r.leave)}`;
+        html+=`<div class="row stop"><time>${time}</time><div><div class="stopline"><div><span class="badge" style="background:${color}">${r.no}</span><span class="nm">${esc(L(p))}</span> <span class="han">${esc(p.h)}</span>
+          <div class="meta">${p.sleep?`~NT$${n0(lodging(p))}${L(UI.pp)} (${S.group<=2?(LANG==="vi"?"phòng đôi":"double room"):(LANG==="vi"?"phòng 4":"quad room")})`:`${dur(p.min)}${p.fee?` · NT$${n0(p.fee)}`:""}`}${r.start>r.arrive&&!p.sleep?` · ${LANG==="vi"?"chờ mở cửa":"wait for opening"} ${dur(r.start-r.arrive)}`:""}${p.note?` · ${esc(L(p.note))}`:""} · <a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener">Maps ↗</a></div>
+          ${r.warns.map(w=>`<div class="warn">${esc(L(w))}</div>`).join("")}</div>
+          <div class="ctrl"><button data-mv="-1" data-i="${r.idx}" aria-label="Move up">↑</button><button data-mv="1" data-i="${r.idx}" aria-label="Move down">↓</button><button data-rm="${r.idx}" aria-label="Remove">✕</button></div></div></div></div>`;
+      }
+    });
+    html+=`</div>`;
+  });
+  if(plan.combo)html+=`<p class="note" style="margin-bottom:8px">${L(UI.combo)}</p>`;
+  document.getElementById("it").innerHTML=html;
+  document.querySelectorAll(".opts button").forEach(b=>b.addEventListener("click",()=>{S.ov[b.dataset.key]=b.dataset.opt;render();}));
+  document.querySelectorAll("[data-mv]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i,j=i+ +b.dataset.mv;if(j<0||j>=S.sel.length)return;[S.sel[i],S.sel[j]]=[S.sel[j],S.sel[i]];S.ov={};render();}));
+  document.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{S.sel.splice(+b.dataset.rm,1);S.ov={};render();}));
+  save();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;render();}));
+document.querySelectorAll("[data-pref]").forEach(b=>b.addEventListener("click",()=>{S.pref=b.dataset.pref;S.ov={};render();}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=PRESETS[b.dataset.preset];if(p){S.sel=p.sel.slice();S.start1=p.start1;S.startN=p.startN;S.date=p.date;}else S.sel=[];S.ov={};render();}));
+document.getElementById("group").addEventListener("change",e=>{S.group=Math.max(1,Math.min(8,+e.target.value||1));render();});
+["date","start1","startN"].forEach(id=>document.getElementById(id).addEventListener("change",e=>{if(e.target.value){S[id]=e.target.value;S.ov={};render();}}));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",render);
+new MutationObserver(m=>{if(m.some(r=>r.attributeName==="data-theme"))render();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+render();
+</script>
+
+</body>
+</html>
