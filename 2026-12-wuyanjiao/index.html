@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wuyanjiao Cape Guide</title>
+<meta name="claude:search" content="Trip guide to Wuyanjiao (烏岩角), the sea cape where Taiwan's Central Mountain Range begins, in Su'ao, Yilan. Compare a kayak tour with the steep rope hike down from the old Su-Hua road, see each trail section drawn with links to real photos, and get a timed day plan, train times and per-person cost. Bilingual English/Vietnamese travel planner page with a side-view route drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: practical field guide for a small group, calm but frank about danger
+   IDEA: a coastal survey sheet — side view of the cliff, the path, the cape and the tide line
+   PICTURE: big side-view drawing of road → rope trail → beach → cape, numbered stops; small drawings per section
+   COLOUR and TYPE: sea teal leads, basalt grey support, kayak orange accent; Be Vietnam Pro like the earlier plans
+   LAYOUT: header, drawing, options bar, summary tiles, timeline + section cards, costs, season, packing, sources */
+:root{
+  --bg:#f6f3ec; --surface:#ffffff; --ink:#152326; --muted:#5a6a6c; --line:#dcd8cd;
+  --sea:#0b6e79; --sea-soft:#d8ecec; --accent:#d9581f; --accent-soft:#f8e2d6;
+  --warn:#9c5a08; --warn-soft:#f5e7cf; --bad:#a32f2f; --bad-soft:#f4dcdc; --ok:#2f6f3a; --ok-soft:#dcecd9;
+  --sky1:#cfe6ea; --sky2:#f3efe4; --mtn:#4a5650; --mtn2:#8fa39a; --cape:#3b4146; --sand:#d8c7a0; --water1:#2b9aa6; --water2:#0a5a63; --tree:#3d6b45;
+  --f:"Be Vietnam Pro", system-ui, "PingFang TC", "Noto Sans TC", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1719; --surface:#152124; --ink:#e3eeee; --muted:#9db0b1; --line:#27373a;
+  --sea:#5cc3cc; --sea-soft:#17363a; --accent:#ff8a50; --accent-soft:#3d2418;
+  --warn:#e6a85a; --warn-soft:#3a2c18; --bad:#ef8f8f; --bad-soft:#3d2222; --ok:#8fd09a; --ok-soft:#1d3322;
+  --sky1:#13283a; --sky2:#1f3140; --mtn:#2a3431; --mtn2:#3d4d47; --cape:#22282c; --sand:#6d6249; --water1:#1b5f69; --water2:#0b343a; --tree:#2c4a32; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1719; --surface:#152124; --ink:#e3eeee; --muted:#9db0b1; --line:#27373a;
+  --sea:#5cc3cc; --sea-soft:#17363a; --accent:#ff8a50; --accent-soft:#3d2418;
+  --warn:#e6a85a; --warn-soft:#3a2c18; --bad:#ef8f8f; --bad-soft:#3d2222; --ok:#8fd09a; --ok-soft:#1d3322;
+  --sky1:#13283a; --sky2:#1f3140; --mtn:#2a3431; --mtn2:#3d4d47; --cape:#22282c; --sand:#6d6249; --water1:#1b5f69; --water2:#0b343a; --tree:#2c4a32; color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+html:not([data-lang="vi"]) .vi{display:none}
+html[data-lang="vi"] .en{display:none}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.55;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,3vw) 56px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.08;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:17px;font-weight:700;margin:0 0 8px;text-wrap:balance}
+h3{font-size:15px;font-weight:700;margin:0}
+p{margin:0}
+a{color:var(--sea)}
+.muted{color:var(--muted)}
+.han{color:var(--muted);font-weight:500}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.lead{display:flex;flex-direction:column;gap:8px;max-width:780px;flex:1 1 420px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:var(--surface);padding:8px 14px;font-size:14px;font-weight:700;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hero{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--sky2)}
+.hero svg{display:block;width:100%;height:auto}
+.hero .lbl{font:600 17px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sky2);stroke-width:5px;stroke-linejoin:round}
+.hero .pin{cursor:pointer}
+.hero .pin circle{fill:var(--accent);stroke:#fff;stroke-width:3}
+.hero .pin text{font:800 17px var(--f);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hero .pin.k circle{fill:var(--sea)}
+.legend{display:none;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:8px 12px;background:var(--surface);border-top:1px solid var(--line)}
+@media (max-width:640px){.hero .lbl{display:none}.legend{display:flex}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.ctl input{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:64px;min-height:40px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--bg);padding:8px 12px;font-size:14px;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--sea);color:#fff;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:860px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:460px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sum .k{font-size:13px;color:var(--muted);font-weight:600}
+.sum .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.sum .s{font-size:13px;color:var(--muted)}
+.sum .hl{background:var(--sea);border-color:var(--sea);color:#fff}
+.sum .hl .k,.sum .hl .s{color:#fff;opacity:.85}
+.warns{display:flex;flex-direction:column;gap:6px}
+.warn-box{padding:10px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-weight:600;font-size:14px}
+.warn-box.bad{background:var(--bad-soft);color:var(--bad)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.tl{display:flex;flex-direction:column}
+.st{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.st .t{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st .t small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.st .ti{font-weight:700}
+.st .no{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.tag.ride{background:var(--sea-soft);color:var(--sea)}
+.tag.hike{background:var(--accent-soft);color:var(--accent)}
+.tag.sea{background:var(--sea-soft);color:var(--sea)}
+.tag.stop{background:var(--warn-soft);color:var(--warn)}
+.tag.rest{background:var(--ok-soft);color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;scroll-margin-top:16px}
+.card.flash{outline:3px solid var(--accent)}
+.card svg{display:block;width:100%;height:auto;background:var(--sky2)}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted)}
+.risk{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+.r1{background:var(--ok-soft);color:var(--ok)}.r2{background:var(--warn-soft);color:var(--warn)}.r3{background:var(--bad-soft);color:var(--bad)}.r4{background:var(--bad);color:#fff}
+.ph{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.ph a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface);min-height:32px}
+.ph a:hover{border-color:var(--sea)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:800;border-bottom:0}
+.season{display:grid;grid-template-columns:120px repeat(12,minmax(0,1fr));gap:3px;font-size:12px;align-items:center}
+.season .m{text-align:center;color:var(--muted);font-weight:600}
+.season .c{height:22px;border-radius:4px;background:var(--line);opacity:.5}
+.season .c.on{opacity:1}
+.season .rl{font-weight:600;color:var(--muted);font-size:12px;line-height:1.2}
+.season .now{outline:2px solid var(--ink);outline-offset:1px}
+@media (max-width:520px){.season{grid-template-columns:78px repeat(12,minmax(0,1fr))}.season .m{font-size:10px}}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.pack{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.pack label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;cursor:pointer;min-height:40px}
+.pack input{margin-top:3px;width:18px;height:18px;flex:none}
+.foot{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+@media (max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:no-preference){.card.flash{transition:outline-color .6s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav style="padding:10px max(16px,env(safe-area-inset-left,0px)) 0;font:600 14px system-ui,sans-serif"><a href="../" style="color:inherit">&larr; All plans</a></nav>
+<div class="wrap">
+  <header class="top">
+    <div class="lead">
+      <h1><span class="en">Wuyanjiao: where the Central Range meets the sea</span><span class="vi">Mũi Ô Nham (Wuyanjiao): nơi dãy Trung Ương Sơn Mạch chạm biển</span> <span class="han">烏岩角</span></h1>
+      <p class="muted"><span class="en">A rocky cape between Nanfang'ao and Dong'ao in Su'ao, Yilan, the start of the Central Range's main ridge (summit about 66 m). Two ways in: a kayak tour from Dong'ao Bay (easy, runs about May–Oct), or a steep rope route down about 370 m from the old Su-Hua road (experienced hikers only). Day trip from Taipei Main Station. Pick an option below and the times and costs update.</span><span class="vi">Mũi đá giữa Nam Phương Áo (Nanfang'ao) và Đông Áo (Dong'ao) ở Tô Áo (Su'ao), Nghi Lan, là điểm bắt đầu sống chính của dãy Trung Ương Sơn Mạch (đỉnh mũi khoảng 66 m). Hai cách tới: tour kayak từ vịnh Đông Áo (dễ, chạy khoảng tháng 5–10), hoặc đường dây leo xuống dốc khoảng 370 m từ đường Tô Hoa (Su-Hua) cũ (chỉ cho người có kinh nghiệm). Đi về trong ngày từ ga Taipei Main. Chọn phương án bên dưới, giờ và chi phí tự tính lại.</span></p>
+      <div class="chips">
+        <span class="chip warn"><span class="en">Kayak tours: about May–Oct only</span><span class="vi">Tour kayak: chỉ khoảng tháng 5–10</span></span>
+        <span class="chip bad"><span class="en">Hike: 1 death (2022), helicopter rescue (Mar 2026)</span><span class="vi">Đường leo: 1 người tử vong (2022), cứu bằng trực thăng (3/2026)</span></span>
+        <span class="chip ok"><span class="en">Road 台9丁 open (checked 9 Dec 2026)</span><span class="vi">Đường 台9丁 đang mở (kiểm tra 9/12/2026)</span></span>
+        <span class="chip ok"><span class="en">No permit needed</span><span class="vi">Không cần giấy phép</span></span>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-vi" type="button" aria-pressed="false">VI</button>
+    </div>
+  </header>
+
+  <figure class="hero" style="margin:0">
+    <svg id="hero" viewBox="0 0 1000 430" role="img" aria-label="Side view of the route from the road down to the beach and the cape"></svg>
+    <div class="legend" id="legend"></div>
+  </figure>
+
+  <section class="bar" aria-label="Options">
+    <span class="ctl"><span class="en">Way in</span><span class="vi">Cách đi</span> <span class="seg" id="mode"></span></span>
+    <span class="ctl"><span class="en">People</span><span class="vi">Số người</span> <input id="n" type="number" min="1" max="20" value="4"></span>
+    <span class="ctl" id="ctl-slot"><span class="en">Tour time</span><span class="vi">Giờ tour</span> <span class="seg" id="slot"></span></span>
+    <span class="ctl" id="ctl-ride"><span class="en">Transport</span><span class="vi">Phương tiện</span> <span class="seg" id="ride"></span></span>
+    <span class="ctl" id="ctl-sum"><label style="display:flex;gap:6px;align-items:center"><input id="summit" type="checkbox" style="width:18px;height:18px;min-height:0"> <span class="en">Climb the cape summit</span><span class="vi">Leo lên đỉnh mũi đá</span></label></span>
+  </section>
+
+  <section class="sum" id="sum" aria-live="polite"></section>
+  <section class="warns" id="warns"></section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2><span class="en">Timeline (example day)</span><span class="vi">Lịch trình (một ngày mẫu)</span></h2>
+      <div class="tl" id="tl"></div>
+      <p class="hint" id="tlhint"></p>
+    </section>
+    <section class="panel">
+      <h2 id="sec-title"></h2>
+      <p class="hint" style="margin:0 0 10px"><span class="en">The drawings are sketches so you can picture each part. Real photos open on the hikers' own pages (photos belong to them, so they are linked, not copied), or in Google Images.</span><span class="vi">Hình vẽ là minh hoạ để dễ hình dung từng đoạn. Ảnh thật mở ở trang của chính người đi (ảnh thuộc về họ nên chỉ dẫn link, không chép lại), hoặc trên Google Images.</span></p>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="panel">
+      <h2><span class="en">Cost per person</span><span class="vi">Chi phí mỗi người</span></h2>
+      <table id="cost"></table>
+      <p class="hint" id="costhint"></p>
+    </section>
+    <section class="panel">
+      <h2><span class="en">Ways to get there</span><span class="vi">Các cách đi</span></h2>
+      <table class="stack" id="modes"></table>
+      <p class="hint"><span class="en">No bus stops at the trailhead: bus 122 (蘇澳 → 東澳 → 粉鳥林) uses the new tunnels. Taxis are rare out here, so book the return pickup with the driver (LINE) before you start.</span><span class="vi">Không có xe buýt tới điểm xuống: tuyến 122 (蘇澳 → 東澳 → 粉鳥林) chạy hầm mới. Ở đây rất khó gọi taxi, nên hẹn tài xế (qua LINE) đón chiều về trước khi bắt đầu.</span></p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2><span class="en">When to go</span><span class="vi">Đi vào lúc nào</span></h2>
+    <div class="season" id="season"></div>
+    <p class="hint"><span class="en">Su'ao is the wettest place in Taiwan in winter: December averages 21.5 rain days and 584 mm (CWA 1991–2020). The northeast monsoon pushes big waves onto this coast, and operators stop kayaking from about November. Tides decide the day: the neck of sand floods at high tide and the cape becomes an island. Look up the 蘇澳 tide table and plan to reach the beach about 2 hours before low tide.</span><span class="vi">Tô Áo (Su'ao) là nơi mưa mùa đông nhiều nhất Đài Loan: tháng 12 trung bình 21,5 ngày mưa, 584 mm (CWA 1991–2020). Gió mùa đông bắc đẩy sóng lớn vào bờ này, các tour kayak nghỉ từ khoảng tháng 11. Thuỷ triều quyết định ngày đi: nước lớn làm ngập dải cát nối bờ và mũi đá thành đảo. Xem bảng thuỷ triều 蘇澳 và tính tới bãi khoảng 2 tiếng trước lúc nước ròng.</span>
+      <a href="https://www.cwa.gov.tw/V8/C/M/Fishery/tide_30day_MOD/T000203.html" target="_blank" rel="noopener"><span class="en">Tide table 蘇澳 (CWA)</span><span class="vi">Bảng thuỷ triều 蘇澳 (CWA)</span></a></p>
+  </section>
+
+  <section class="panel">
+    <h2><span class="en">Packing list</span><span class="vi">Đồ cần chuẩn bị</span></h2>
+    <p class="hint" style="margin:0 0 8px"><span class="en">Changes with the way in. Ticks are saved on this phone only.</span><span class="vi">Thay đổi theo cách đi. Dấu tick chỉ lưu trên điện thoại này.</span></p>
+    <div class="pack" id="pack"></div>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <h2><span class="en">Rules on the day</span><span class="vi">Quy tắc trong ngày</span></h2>
+      <ul class="plain" id="rules"></ul>
+    </section>
+    <section class="panel">
+      <h2><span class="en">Before you go</span><span class="vi">Việc cần làm trước</span></h2>
+      <ul class="plain" id="todo"></ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2><span class="en">Places &amp; directions</span><span class="vi">Địa điểm &amp; chỉ đường</span></h2>
+    <div class="ph" id="places"></div>
+  </section>
+
+  <footer class="foot">
+    <p><span class="en">Sources (checked 8–10 Dec 2026):</span><span class="vi">Nguồn (kiểm tra 8–10/12/2026):</span>
+      <a href="https://www.yestome.com/page.php?f=uyg" target="_blank" rel="noopener">yestome (Jun 2022)</a> ·
+      <a href="https://hiking.biji.co/index.php?q=review&amp;act=info&amp;review_id=32707" target="_blank" rel="noopener">健行筆記 (Jun 2024)</a> ·
+      <a href="https://hiking.biji.co/index.php?q=review&amp;act=info&amp;review_id=20178" target="_blank" rel="noopener">健行筆記 (Nov 2021)</a> ·
+      <a href="https://hiking.biji.co/index.php?act=info&amp;q=review&amp;review_id=12062" target="_blank" rel="noopener">健行筆記 (Jun 2020)</a> ·
+      <a href="https://www.epochtimes.com/b5/25/6/2/n14522676.htm" target="_blank" rel="noopener">大紀元 (Jun 2025)</a> ·
+      <a href="https://www.cna.com.tw/news/asoc/202209180163.aspx" target="_blank" rel="noopener">CNA accident 2022</a> ·
+      <a href="https://news.ltn.com.tw/news/Yilan/breakingnews/5387605" target="_blank" rel="noopener">LTN rescue Mar 2026</a> ·
+      <a href="https://www.cna.com.tw/news/ahel/202603060022.aspx" target="_blank" rel="noopener">CNA landslide km 9.5, Mar 2026</a> ·
+      <a href="https://www.opendata.vip/tdx/trainTicket/台北/蘇澳新" target="_blank" rel="noopener">TRA times (TDX, 9 Dec 2026)</a> ·
+      <a href="https://page.line.me/dii8340q/showcase/77912346922701" target="_blank" rel="noopener">NPT kayak</a> ·
+      <a href="https://travel.yam.com/article/115329" target="_blank" rel="noopener">海島舟記 kayak (2019)</a> ·
+      <a href="https://vivianexplore.tw/yilan-kayaking/" target="_blank" rel="noopener">Yilan kayak season (2026)</a> ·
+      <a href="https://www.tripool.app/articles/yilan-private-car" target="_blank" rel="noopener">Yilan charter prices</a> ·
+      <a href="https://www.cwa.gov.tw/V8/C/C/Statistics/MonthlyMean/MOD/Taiwan_precpday.html" target="_blank" rel="noopener">CWA climate</a></p>
+    <p><span class="en">Not confirmed: the exact trailhead (sources say km 10.8, an accident report says km 9.8) and its coordinates; taxi and charter fares (estimates); kayak prices and dates for the 2027 season; train times are from the 9 Dec 2026 timetable and may change. No guide price was found. The drawings are not to scale and are not a map.</span><span class="vi">Chưa xác minh: điểm xuống chính xác (các bài ghi km 10.8, báo tai nạn ghi km 9.8) và toạ độ; giá taxi và xe thuê (ước tính); giá và lịch tour kayak mùa 2027; giờ tàu lấy theo bảng ngày 9/12/2026 và có thể đổi. Chưa tìm được giá thuê người dẫn đường. Hình vẽ không theo tỉ lệ, không thay bản đồ.</span></p>
+  </footer>
+</div>
+
+<script>
+{
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang = LS.get('wyj-lang')==='vi' ? 'vi' : 'en';
+const L = x => (x && typeof x==='object') ? (x[lang] ?? x.en) : x;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nt = n => 'NT$'+Math.round(n).toLocaleString('en-US');
+const gm = q => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gi = q => 'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
+const $ = id => document.getElementById(id);
+
+/* ---------- photo sources (linked, not copied) ---------- */
+const SRC = {
+  yes:{t:'yestome 2022',u:'https://www.yestome.com/page.php?f=uyg'},
+  b24:{t:'健行筆記 2024',u:'https://hiking.biji.co/index.php?q=review&act=info&review_id=32707'},
+  b21:{t:'健行筆記 2021',u:'https://hiking.biji.co/index.php?q=review&act=info&review_id=20178'},
+  b20:{t:'健行筆記 2020',u:'https://hiking.biji.co/index.php?act=info&q=review&review_id=12062'},
+  et:{t:'大紀元 2025',u:'https://www.epochtimes.com/b5/25/6/2/n14522676.htm'},
+  vo:{t:'vocus 2024',u:'https://vocus.cc/article/65ce1864fd8978000112ac20'},
+  yam:{t:'yam 海島舟記',u:'https://travel.yam.com/article/115329'},
+  viv:{t:'vivianexplore 2026',u:'https://vivianexplore.tw/yilan-kayaking/'}
+};
+
+/* ---------- trail sections ---------- */
+const HIKE = [
+  {pic:'road', name:{en:'Roadside start, 台9丁 ~km 10.8',vi:'Điểm xuống ven đường 台9丁 ~km 10.8'}, el:'~370 m', time:{en:'0 min',vi:'0 phút'}, r:1,
+   d:{en:'A small pull-out on the old Su-Hua road (now 台9丁). A sign reads 陡峭溼滑, "steep and slippery". Get dropped here by taxi and fix the pickup time with the driver now.',vi:'Chỗ tránh xe nhỏ trên đường Tô Hoa (Su-Hua) cũ (nay là 台9丁). Có biển 陡峭溼滑, "dốc và trơn". Taxi thả ở đây; hẹn luôn giờ đón với tài xế.'},
+   src:['yes','b24','vo'], q:'烏岩角 登山口 蘇花公路'},
+  {pic:'forest', name:{en:'Forest with ropes',vi:'Rừng cây có dây bám'}, el:'370 → 300 m', time:{en:'~20 min',vi:'~20 phút'}, r:2,
+   d:{en:'Mixed woodland and a slope held by wild hibiscus (山芙蓉). Ropes are tied along most of the way, some fairly new. Dry days only: the soil turns slick after rain.',vi:'Rừng tạp và sườn dốc có bụp dại (山芙蓉) giữ đất. Gần như suốt đoạn có dây bám, vài đoạn dây khá mới. Chỉ đi ngày khô: mưa xong đất rất trơn.'},
+   src:['b21','b24'], q:'烏岩角 拉繩 雜木林'},
+  {pic:'view', name:{en:'Viewpoint over the cape',vi:'Điểm ngắm nhìn xuống mũi đá'}, el:'~260 m', time:{en:'~30 min',vi:'~30 phút'}, r:1,
+   d:{en:'The first open view: the dark cape, the thin neck of sand and the turquoise water below. Good photo stop and the last easy place to turn back.',vi:'Chỗ mở tầm nhìn đầu tiên: mũi đá sẫm màu, dải cát mảnh nối bờ và nước xanh ngọc phía dưới. Điểm chụp ảnh đẹp và là chỗ cuối cùng dễ quay đầu.'},
+   src:['b21','yes'], q:'烏岩角 展望'},
+  {pic:'rock', name:{en:'Bare rock rope descent',vi:'Tụt dây qua đá trần'}, el:'260 → 170 m', time:{en:'~15–25 min',vi:'~15–25 phút'}, r:3,
+   d:{en:'The most dangerous part on the way down: bare rock with loose stones and worn ropes. Pull-test every rope, one person per rope section, nobody standing below.',vi:'Đoạn nguy hiểm nhất khi đi xuống: đá trần, đá rời và dây đã mòn. Giật thử từng sợi dây, mỗi đoạn dây chỉ một người, không ai đứng bên dưới.'},
+   src:['b20','yes'], q:'烏岩角 裸岩 拉繩'},
+  {pic:'grass', name:{en:'Steep grass slope',vi:'Sườn cỏ dốc'}, el:'170 → 100 m', time:{en:'~15 min',vi:'~15 phút'}, r:2,
+   d:{en:'Easier ground, "normal hill-walk level" in one report, but very slippery when wet and the grass hides holes. Keep three points of contact.',vi:'Đất dễ đi hơn, một bài gọi là "mức đồi thường", nhưng ướt thì rất trơn và cỏ che hố. Luôn giữ ba điểm bám.'},
+   src:['yes'], q:'烏岩角 草坡'},
+  {pic:'wall', name:{en:'Last ~100 m: near-vertical rock',vi:'~100 m cuối: vách đá gần thẳng đứng'}, el:'100 → 0 m', time:{en:'~20–30 min',vi:'~20–30 phút'}, r:3,
+   d:{en:'Close to 90° in places, on sharp rock: hands and feet the whole way. Gloves and knee pads help. On the way back this is the hardest climb up.',vi:'Có chỗ gần 90°, đá sắc: dùng cả tay lẫn chân suốt đoạn. Nên có găng tay và bó gối. Lúc về đây là đoạn leo lên khó nhất.'},
+   src:['yes','b24'], q:'烏岩角 垂直 岩壁'},
+  {pic:'beach', name:{en:'Gravel beach & sea caves',vi:'Bãi sỏi & hang biển'}, el:'0 m', time:{en:'45–90 min from the road',vi:'45–90 phút từ đường'}, r:2,
+   d:{en:'Coarse sand and pebbles, and sea caves with dripstone. At high or spring tide the neck floods and the cape becomes an island; one group had to wade waist-deep. Watch the waves, not your phone.',vi:'Cát thô và sỏi, có hang biển với thạch nhũ. Khi nước lớn hoặc triều cường, dải cát bị ngập và mũi đá thành đảo; có nhóm phải lội nước ngang bụng. Để ý sóng, đừng mải nhìn điện thoại.'},
+   src:['yes','b20','b21'], q:'烏岩角 海蝕洞'},
+  {pic:'ridge', name:{en:'Cape summit (~66 m), optional',vi:'Đỉnh mũi đá (~66 m), tuỳ chọn'}, el:'0 → 66 m', time:{en:'~30 min up',vi:'~30 phút lên'}, r:4,
+   d:{en:'Rope up from the water line, then a knife-edge ridge under half a metre wide with drops on both sides. Needs helmet, harness and someone who can rig a rope. Skip it if there are waves.',vi:'Kéo dây leo lên từ mép nước, rồi qua sống đá rộng chưa tới nửa mét, hai bên là vực. Cần mũ bảo hiểm, đai và người biết căng dây. Có sóng thì bỏ.'},
+   src:['et','b20','b24'], q:'烏岩角 中央山脈起點 攀登'}
+];
+const KAYAK = [
+  {pic:'base', name:{en:'Meet at Dong\'ao',vi:'Tập trung ở Đông Áo (Dong\'ao)'}, el:'0 m', time:{en:'~20 min',vi:'~20 phút'}, r:1,
+   d:{en:'Some operators meet at Dong\'ao station (東澳車站), others at their base on the bay. Safety talk, life jacket, helmet, water shoes. Lockers or a dry bag for phones.',vi:'Có hãng hẹn ở ga Đông Áo (東澳車站), có hãng hẹn ở căn cứ cạnh vịnh. Hướng dẫn an toàn, áo phao, mũ, giày lội nước. Điện thoại cất tủ hoặc túi chống nước.'},
+   src:['yam','viv'], q:'東澳 獨木舟 集合'},
+  {pic:'paddle', name:{en:'Paddle along the cliffs',vi:'Chèo dọc vách đá'}, el:'0 m', time:{en:'~1.5–2 h',vi:'~1,5–2 giờ'}, r:2,
+   d:{en:'About 9 km out and back in total, under the cliffs of the Central Range. Easy for beginners in calm sea, but swell can cause seasickness: take a pill before.',vi:'Tổng khoảng 9 km đi và về, dưới chân vách dãy Trung Ương. Người mới chèo được khi biển êm, nhưng sóng lừng dễ say: uống thuốc chống say trước.'},
+   src:['viv','yam'], q:'東澳灣 獨木舟 烏岩角'},
+  {pic:'cave', name:{en:'Sea caves',vi:'Hang biển'}, el:'0 m', time:{en:'~20 min',vi:'~20 phút'}, r:2,
+   d:{en:'The guide decides if the swell is low enough to paddle in. Helmets on inside.',vi:'Hướng dẫn viên quyết định có vào hang hay không tuỳ sóng. Vào hang phải đội mũ.'},
+   src:['yes','viv'], q:'烏岩角 海蝕洞 獨木舟'},
+  {pic:'beach', name:{en:'Land on Wuyanjiao beach',vi:'Cập bãi Wuyanjiao'}, el:'0 m', time:{en:'~40 min',vi:'~40 phút'}, r:1,
+   d:{en:'The same beach the hikers reach, without the climb: swim, photos under the cape, the start of the Central Range above you.',vi:'Cùng bãi mà dân leo núi tới, nhưng khỏi leo: bơi, chụp ảnh dưới mũi đá, phía trên là điểm bắt đầu dãy Trung Ương.'},
+   src:['yes','b21'], q:'烏岩角 秘境 沙灘'},
+  {pic:'tow', name:{en:'Motorboat tow back',vi:'Xuồng máy kéo về'}, el:'0 m', time:{en:'~20 min',vi:'~20 phút'}, r:1,
+   d:{en:'Most tours tow the kayaks back to Dong\'ao by motorboat, so you only paddle one way. Whole tour 4–5 h.',vi:'Phần lớn tour dùng xuồng máy kéo kayak về Đông Áo, nên chỉ phải chèo một chiều. Cả tour 4–5 giờ.'},
+   src:['yam'], q:'東澳 獨木舟 快艇 拖回'}
+];
+
+/* ---------- small drawings per section ---------- */
+function scene(kind){
+  const W=320,H=150, sea=112;
+  const sky = `<rect width="${W}" height="${H}" fill="url(#sk)"/>`;
+  const water = y => `<rect y="${y}" width="${W}" height="${H-y}" fill="url(#wt)"/><path d="M0 ${y+6} q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`;
+  const person = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-22" r="5" fill="var(--accent)"/><path d="M0 -17 L0 -4 M0 -4 L-5 6 M0 -4 L5 6 M0 -13 L-7 -6 M0 -13 L7 -9" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" fill="none"/></g>`;
+  const rope = (x1,y1,x2,y2) => `<path d="M${x1} ${y1} Q${(x1+x2)/2} ${(y1+y2)/2+10} ${x2} ${y2}" stroke="#e9c46a" stroke-width="3" fill="none"/><circle cx="${x1}" cy="${y1}" r="3" fill="#e9c46a"/>`;
+  const tree = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--tree)"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.45}" fill="#fff" fill-opacity=".12"/>`;
+  const cape = (x,s=1) => `<g transform="translate(${x} ${sea}) scale(${s})"><path d="M-60 0 L-40 -22 L-15 -30 L5 -44 L22 -38 L45 -24 L70 -10 L85 0 Z" fill="var(--cape)"/><path d="M5 -44 L22 -38 L45 -24 L30 -26 Z" fill="#fff" fill-opacity=".14"/></g>`;
+  const kayak = (x,y) => `<g transform="translate(${x} ${y})"><path d="M-26 0 Q0 9 26 0 Q0 4 -26 0Z" fill="var(--accent)"/><circle cx="0" cy="-9" r="4" fill="var(--ink)"/><path d="M0 -6 L0 0" stroke="var(--ink)" stroke-width="3"/><path d="M-16 -14 L16 2" stroke="var(--ink)" stroke-width="2.5"/></g>`;
+  let g='';
+  switch(kind){
+    case 'road': g = sky + water(sea+10) + `<path d="M0 60 L320 52 L320 ${H} L0 ${H}Z" fill="var(--mtn)"/><rect x="0" y="52" width="320" height="10" fill="#6b6f70"/><path d="M0 57 H320" stroke="#fff" stroke-dasharray="14 10" stroke-width="1.5"/>`+ tree(30,90,14)+tree(260,95,16)+`<rect x="150" y="66" width="34" height="22" rx="3" fill="#f2c14e"/><text x="167" y="81" font-size="10" font-weight="800" text-anchor="middle" fill="#7a3d00">!</text><rect x="166" y="88" width="2" height="16" fill="#555"/><g transform="translate(60 44)"><rect width="46" height="14" rx="4" fill="#f2c14e"/><rect x="8" y="-8" width="28" height="10" rx="3" fill="#f2c14e"/><circle cx="10" cy="15" r="4" fill="#222"/><circle cx="36" cy="15" r="4" fill="#222"/></g>` + person(215,64); break;
+    case 'forest': g = sky + `<path d="M0 20 L320 70 L320 ${H} L0 ${H}Z" fill="var(--mtn)"/>` + [20,60,110,170,230,290].map((x,i)=>tree(x,30+i*8,18+(i%2)*6)).join('') + tree(90,110,20)+tree(250,125,22) + rope(70,52,230,95) + person(160,92); break;
+    case 'view': g = sky + water(sea) + cape(220,1.2) + `<path d="M140 ${sea} L170 ${sea-2} L200 ${sea}" stroke="var(--sand)" stroke-width="4"/><path d="M0 40 L110 70 L140 ${H} L0 ${H}Z" fill="var(--mtn)"/>` + tree(30,48,14) + person(95,72); break;
+    case 'rock': g = sky + water(sea+18) + `<path d="M0 10 L120 30 L210 80 L320 120 L320 ${H} L0 ${H}Z" fill="#7a7f80"/><path d="M40 40 l18 4 l-6 10 Z M150 70 l14 6 l-10 6Z M230 96 l16 4 l-8 8Z" fill="#9a9fa0"/>` + rope(60,24,220,86) + person(140,64) + `<circle cx="260" cy="112" r="4" fill="#9a9fa0"/><circle cx="275" cy="118" r="3" fill="#9a9fa0"/>`; break;
+    case 'grass': g = sky + water(sea+14) + `<path d="M0 30 L320 110 L320 ${H} L0 ${H}Z" fill="#6e8f4e"/>` + Array.from({length:22},(_,i)=>`<path d="M${i*15} ${38+i*3.6} l3 -10 l3 10" stroke="#a9c27a" stroke-width="2" fill="none"/>`).join('') + person(150,78); break;
+    case 'wall': g = sky + water(sea+20) + `<path d="M90 0 L190 0 L200 ${sea+20} L100 ${sea+20} Z" fill="var(--cape)"/><path d="M190 0 L200 ${sea+20} L192 ${sea+20} L184 0Z" fill="#fff" fill-opacity=".12"/>` + rope(150,6,160,120) + person(152,70) + `<rect x="200" y="${sea+14}" width="120" height="8" fill="var(--sand)"/>`; break;
+    case 'beach': g = sky + water(sea) + cape(230,1.3) + `<path d="M0 ${sea-4} Q100 ${sea-12} 200 ${sea-2} L200 ${sea+8} L0 ${sea+8}Z" fill="var(--sand)"/><path d="M200 ${sea} a18 16 0 0 1 36 0Z" fill="#111" fill-opacity=".7"/>` + person(90,sea-6) + person(120,sea-5,.9); break;
+    case 'ridge': g = sky + water(sea+8) + `<path d="M20 ${sea+8} L120 40 L150 30 L170 34 L290 ${sea+8}Z" fill="var(--cape)"/><path d="M120 40 L150 30 L170 34 L150 38Z" fill="#fff" fill-opacity=".2"/>` + rope(60,96,140,36) + person(150,30,.9) + `<path d="M120 40 L80 ${sea+8} M170 34 L230 ${sea+8}" stroke="#000" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 4"/>`; break;
+    case 'base': g = sky + water(sea) + `<path d="M0 ${sea} L0 70 L60 66 L90 ${sea}Z" fill="var(--mtn)"/><rect x="110" y="70" width="70" height="38" fill="var(--surface)" stroke="var(--line)"/><path d="M104 72 L145 50 L186 72Z" fill="var(--accent)"/>` + kayak(230,sea+12) + kayak(270,sea+18) + person(200,sea); break;
+    case 'paddle': g = sky + water(70) + `<path d="M0 70 L0 0 L80 0 L120 70Z" fill="var(--mtn)"/><path d="M80 0 L120 70 L108 70 L74 0Z" fill="#fff" fill-opacity=".1"/>` + kayak(170,100) + kayak(240,118) + kayak(290,96); break;
+    case 'cave': g = sky + water(sea) + `<path d="M0 0 L320 0 L320 ${sea} L0 ${sea}Z" fill="var(--cape)"/><path d="M90 ${sea} Q160 10 230 ${sea}Z" fill="#0a0d0f"/>` + kayak(160,sea+10) + `<path d="M140 40 l3 10 l3 -10 M175 34 l3 12 l3 -12" fill="#9a9fa0"/>`; break;
+    case 'tow': g = sky + water(80) + cape(60,1) + `<g transform="translate(110 100)"><path d="M0 0 L60 0 L52 12 L6 12Z" fill="#fff"/><rect x="18" y="-10" width="20" height="10" fill="#fff"/></g><path d="M110 104 L200 108 L260 112" stroke="var(--ink)" stroke-width="1.5"/>` + kayak(205,110) + kayak(262,114); break;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water1)"/><stop offset="1" stop-color="var(--water2)"/></linearGradient></defs>${g}</svg>`;
+}
+
+/* ---------- big side-view drawing ---------- */
+const HP = [ // hiking stops on the drawing: x,y
+  [120,50],[185,100],[240,132],[300,185],[362,245],[418,292],[505,322],[700,268]
+];
+const KP = [[960,352],[880,372],[790,352],[560,338],[930,395]];
+function hero(){
+  const sea=330;
+  const lblH = [{en:'1 Road 台9丁',vi:'1 Đường 台9丁'},{en:'2 Forest, ropes',vi:'2 Rừng, dây'},{en:'3 Viewpoint',vi:'3 Điểm ngắm'},{en:'4 Bare rock',vi:'4 Đá trần'},{en:'5 Grass slope',vi:'5 Sườn cỏ'},{en:'6 Rock wall',vi:'6 Vách đá'},{en:'7 Beach',vi:'7 Bãi sỏi'},{en:'8 Summit 66 m',vi:'8 Đỉnh 66 m'}];
+  const lblK = [{en:'A Dong\'ao Bay',vi:'A Vịnh Đông Áo'},{en:'B Cliffs',vi:'B Vách đá'},{en:'C Sea caves',vi:'C Hang biển'},{en:'D Landing',vi:'D Cập bãi'},{en:'E Tow back',vi:'E Kéo về'}];
+  const isK = S.mode==='kayak';
+  const pins = (isK?KP:HP).map((p,i)=>`<g class="pin${isK?' k':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(L((isK?lblK:lblH)[i]))}"><circle cx="${p[0]}" cy="${p[1]}" r="15"/><text x="${p[0]}" y="${p[1]+1}">${isK?'ABCDE'[i]:i+1}</text></g>`).join('');
+  const labels = isK
+    ? `<text class="lbl" x="985" y="318" text-anchor="end">${esc(L(lblK[0]).replace(/^\S+ /,''))}</text><text class="lbl" x="860" y="410" text-anchor="end">${esc(L(lblK[1]).replace(/^\S+ /,''))}</text><text class="lbl" x="790" y="318" text-anchor="middle">${esc(L(lblK[2]).replace(/^\S+ /,''))}</text><text class="lbl" x="560" y="372" text-anchor="middle">${esc(L(lblK[3]).replace(/^\S+ /,''))}</text><text class="lbl" x="985" y="422" text-anchor="end">${esc(L(lblK[4]).replace(/^\S+ /,''))}</text>`
+    : HP.map((p,i)=>{const r=i<6; return `<text class="lbl" x="${r?p[0]+22:p[0]}" y="${r?p[1]+6:(i===6?p[1]+40:p[1]-24)}" text-anchor="${r?'start':'middle'}">${esc(L(lblH[i]).replace(/^\S+ /,''))}</text>`}).join('');
+  const path = `M120 52 L185 100 L240 132 L300 185 L362 245 L418 292 L430 318 L505 326 L560 328`;
+  const kpath = `M990 352 Q900 380 880 372 T790 352 T560 338`;
+  $('hero').innerHTML = `<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water1)"/><stop offset="1" stop-color="var(--water2)"/></linearGradient></defs>
+  <rect width="1000" height="430" fill="url(#hs)"/>
+  <path d="M0 120 L120 60 L260 30 L420 70 L560 40 L700 90 L820 110 L1000 150 L1000 ${sea} L0 ${sea}Z" fill="var(--mtn2)" opacity=".55"/>
+  <path d="M0 18 L80 30 L110 48 L132 50 L185 96 L232 128 L292 180 L352 242 L408 262 L425 300 L470 324 L520 330 L0 330Z" fill="var(--mtn)"/>
+  <path d="M0 18 L80 30 L110 48 L100 60 L60 46 Z" fill="#fff" fill-opacity=".08"/>
+  <rect x="0" y="44" width="150" height="9" fill="#6b6f70"/><path d="M0 48 H150" stroke="#fff" stroke-dasharray="10 8" stroke-width="1.2"/>
+  <g transform="translate(40 32)"><rect width="38" height="12" rx="3" fill="#f2c14e"/><rect x="7" y="-7" width="22" height="9" rx="2" fill="#f2c14e"/><circle cx="9" cy="13" r="3.5" fill="#222"/><circle cx="29" cy="13" r="3.5" fill="#222"/></g>
+  ${[[150,80,16],[210,110,14],[170,60,12],[265,150,13],[330,205,12]].map(t=>`<circle cx="${t[0]}" cy="${t[1]}" r="${t[2]}" fill="var(--tree)"/>`).join('')}
+  <path d="M500 ${sea} Q540 ${sea-6} 580 ${sea}" fill="var(--sand)" stroke="var(--sand)" stroke-width="6"/>
+  <path d="M560 ${sea} L600 300 L640 292 L690 276 L712 272 L745 288 L810 304 L870 322 L900 ${sea}Z" fill="var(--cape)"/>
+  <path d="M690 276 L712 272 L745 288 L720 286Z" fill="#fff" fill-opacity=".18"/>
+  <path d="M770 ${sea} a22 20 0 0 1 44 0Z" fill="#05080a" opacity=".75"/>
+  <rect y="${sea}" width="1000" height="${430-sea}" fill="url(#hw)"/>
+  <path d="M0 ${sea+8} ${Array.from({length:25},()=> 'q20 -6 40 0').join(' ')}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M480 ${sea-1} H600" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/>
+  <text class="lbl" x="660" y="${sea+64}" style="font-size:14px" text-anchor="middle">${esc(L({en:'high tide floods the neck',vi:'nước lớn ngập dải cát'}))}</text>
+  ${isK? `<path d="${kpath}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8"/>` : `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 8" stroke-linejoin="round"/>${S.summit?`<path d="M560 328 L600 302 L640 292 L700 270" fill="none" stroke="var(--bad)" stroke-width="4" stroke-dasharray="4 6"/>`:''}`}
+  <text class="lbl" x="20" y="${sea-12}" style="font-size:14px">${esc(L({en:'Sketch, not to scale',vi:'Hình vẽ, không theo tỉ lệ'}))}</text>
+  ${labels}${pins}`;
+  $('legend').innerHTML = (isK?lblK:lblH).map(x=>`<span>${esc(L(x))}</span>`).join('');
+  $('hero').querySelectorAll('.pin').forEach(p=>{
+    const go = () => { const c = document.getElementById('card-'+p.dataset.i); if(!c) return; c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1400); };
+    p.addEventListener('click',go); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+}
+
+/* ---------- plans ---------- */
+const TAXI = 400;        // per car, one way, 蘇澳新 ↔ 10.8K or ↔ 東澳 (estimate)
+const TOUR = 1900;       // kayak tour, mid of NT$1,790–2,000
+const CHARTER4 = 5500, CHARTER7 = 6500; // whole day from Taipei, estimate
+const TAG = {ride:{en:'Ride',vi:'Đi xe'},hike:{en:'Hike',vi:'Leo'},sea:{en:'Sea',vi:'Biển'},stop:{en:'Turn back',vi:'Quay đầu'},rest:{en:'Break',vi:'Nghỉ'}};
+
+function plan(S){
+  const n = Math.max(1, Math.min(20, S.n|0)); const cars = Math.ceil(n/4);
+  const st=[], cost=[], warns=[];
+  const s = (t,tag,ti,no) => st.push({t,tag,ti,no});
+  let leave, back;
+  if (S.mode==='kayak'){
+    if (S.slot==='am'){
+      leave='06:25'; back='15:45';
+      s('06:10','rest',{en:'Meet at Taipei Main Station (台北車站), TRA gates',vi:'Tập trung ở ga Taipei Main (台北車站), cửa soát vé TRA'},{en:'Tap EasyCard; local train, no booking.',vi:'Quẹt EasyCard; tàu chậm, không cần đặt.'});
+      s('06:25','ride',{en:'Train 區間快 4006 → Su\'aoxin (蘇澳新) 08:21',vi:'Tàu 區間快 4006 → Tô Áo Tân (蘇澳新) 08:21'},{en:'NT$232. No direct train reaches Dong\'ao this early (first one leaves Taipei 10:05).',vi:'NT$232. Không có tàu thẳng tới Đông Áo sớm như vậy (chuyến đầu rời Đài Bắc 10:05).'});
+      s('08:25','ride',{en:'Taxi → Dong\'ao station (東澳車站)',vi:'Taxi → ga Đông Áo (東澳車站)'},{en:'~20 min via the new tunnels. Estimate NT$400 per car.',vi:'~20 phút qua hầm mới. Ước tính NT$400/xe.'});
+      s('09:00','sea',{en:'Kayak tour to Wuyanjiao (sections A–E)',vi:'Tour kayak tới Wuyanjiao (đoạn A–E)'},{en:'4–5 h with landing on the beach and motorboat tow back.',vi:'4–5 giờ, có cập bãi và xuồng máy kéo về.'});
+      s('13:15','ride',{en:'Taxi → Su\'aoxin (蘇澳新)',vi:'Taxi → Tô Áo Tân (蘇澳新)'},{en:'Book with the morning driver. Estimate NT$400 per car.',vi:'Hẹn luôn tài xế buổi sáng. Ước tính NT$400/xe.'});
+      s('13:46','ride',{en:'Train 自強 221 → Taipei 15:45',vi:'Tàu 自強 221 → Đài Bắc 15:45'},{en:'NT$360, reserved seat in the TRA app (on sale 28 days ahead). If the tour runs late: 14:38 區間 (arr 17:43) or 16:09 區間快 (arr 18:28), NT$232.',vi:'NT$360, đặt ghế trên app TRA (mở bán trước 28 ngày). Nếu tour về trễ: 14:38 區間 (tới 17:43) hoặc 16:09 區間快 (tới 18:28), NT$232.'});
+      cost.push([{en:'Train Taipei → 蘇澳新',vi:'Tàu Đài Bắc → 蘇澳新'},232],[{en:'Taxi 蘇澳新 ↔ 東澳, 2 rides (split)',vi:'Taxi 蘇澳新 ↔ 東澳, 2 lượt (chia)'},2*TAXI*cars/n,1],[{en:'Kayak tour',vi:'Tour kayak'},TOUR,1],[{en:'Train 蘇澳新 → Taipei (自強)',vi:'Tàu 蘇澳新 → Đài Bắc (自強)'},360]);
+    } else {
+      leave='10:05'; back='22:52';
+      s('09:50','rest',{en:'Meet at Taipei Main Station (台北車站), TRA gates',vi:'Tập trung ở ga Taipei Main (台北車站), cửa soát vé TRA'},{en:'Eat before: the tour starts soon after you arrive.',vi:'Ăn trước khi đi: tới nơi là gần vào tour.'});
+      s('10:05','ride',{en:'Train 區間快 4026 → Dong\'ao (東澳) 12:14',vi:'Tàu 區間快 4026 → Đông Áo (東澳) 12:14'},{en:'NT$252, direct, tap EasyCard.',vi:'NT$252, đi thẳng, quẹt EasyCard.'});
+      s('13:30','sea',{en:'Kayak tour to Wuyanjiao (sections A–E)',vi:'Tour kayak tới Wuyanjiao (đoạn A–E)'},{en:'Meet at the station or the operator\'s base 15 min before. Back about 17:30.',vi:'Có mặt ở ga hoặc căn cứ của hãng trước 15 phút. Về khoảng 17:30.'});
+      s('17:45','rest',{en:'Free time: Dong\'ao or Fenniaolin harbour (粉鳥林漁港)',vi:'Tự do: Đông Áo hoặc cảng Phấn Điểu Lâm (粉鳥林漁港)'},{en:'Fenniaolin is about 20 min on foot from the station.',vi:'Phấn Điểu Lâm cách ga khoảng 20 phút đi bộ.'});
+      s('20:33','ride',{en:'Train 區間快 4037 → Taipei 22:52',vi:'Tàu 區間快 4037 → Đài Bắc 22:52'},{en:'NT$252, direct. Earlier: taxi to 蘇澳新 for 普悠瑪 235 at 19:32 (arr 21:19, NT$360).',vi:'NT$252, đi thẳng. Muốn về sớm: taxi ra 蘇澳新 bắt 普悠瑪 235 lúc 19:32 (tới 21:19, NT$360).'});
+      cost.push([{en:'Train Taipei ↔ 東澳 (2 × NT$252)',vi:'Tàu Đài Bắc ↔ 東澳 (2 × NT$252)'},504],[{en:'Kayak tour',vi:'Tour kayak'},TOUR,1]);
+    }
+    if (n<2) warns.push({m:{en:'Most kayak tours need 2+ people to run; solo bookings may be cancelled.',vi:'Phần lớn tour kayak cần từ 2 người; đặt một mình dễ bị huỷ.'}});
+  } else {
+    const ch = S.ride==='charter';
+    leave = ch?'06:15':'06:25'; back = ch?'17:00':'18:28';
+    if (ch){
+      s('06:15','ride',{en:'Charter car from Taipei (包車) → trailhead',vi:'Xe thuê kèm tài xế (包車) từ Đài Bắc → điểm xuống'},{en:'~2 h 15 min via 國5 and 蘇澳, then the old road 台9丁 (cars cannot stop in the 蘇花改 tunnels).',vi:'~2 giờ 15 phút theo 國5 qua 蘇澳, rồi đi đường cũ 台9丁 (xe không được dừng trong hầm 蘇花改).'});
+    } else {
+      s('06:10','rest',{en:'Meet at Taipei Main Station (台北車站), TRA gates',vi:'Tập trung ở ga Taipei Main (台北車站), cửa soát vé TRA'},{en:'Breakfast, 2 L water and lunch bought here: nothing to buy at the trailhead.',vi:'Mua sẵn đồ sáng, 2 L nước và đồ ăn trưa ở đây: ở điểm xuống không có gì để mua.'});
+      s('06:25','ride',{en:'Train 區間快 4006 → Su\'aoxin (蘇澳新) 08:21',vi:'Tàu 區間快 4006 → Tô Áo Tân (蘇澳新) 08:21'},{en:'NT$232, tap EasyCard.',vi:'NT$232, quẹt EasyCard.'});
+      s('08:25','ride',{en:'Taxi → 台9丁 ~km 10.8',vi:'Taxi → 台9丁 ~km 10.8'},{en:'~20 min. Show the driver "台9丁 10.8K 烏岩角登山口". Fix the 14:30 pickup and get his LINE.',vi:'~20 phút. Đưa tài xế xem "台9丁 10.8K 烏岩角登山口". Hẹn giờ đón 14:30 và xin LINE.'});
+    }
+    s('08:45','hike',{en:'Descend sections 1–6 to the beach',vi:'Xuống núi qua đoạn 1–6 tới bãi'},{en:'Plan 1.5 h. One person per rope section.',vi:'Tính 1,5 giờ. Mỗi đoạn dây chỉ một người.'});
+    s('10:15','rest',{en:'Beach & sea caves (section 7)',vi:'Bãi sỏi & hang biển (đoạn 7)'},{en:'Best on a day when low tide is around 11:00–12:30.',vi:'Tốt nhất chọn ngày nước ròng khoảng 11:00–12:30.'});
+    if (S.summit){
+      s('10:40','hike',{en:'Cape summit, roped (section 8)',vi:'Leo đỉnh mũi đá có dây (đoạn 8)'},{en:'~30 min up, 30 min down. Only with helmet, harness and a leader who rigs the rope.',vi:'~30 phút lên, 30 phút xuống. Chỉ khi có mũ, đai và người dẫn biết căng dây.'});
+      s('11:45','rest',{en:'Lunch on the beach',vi:'Ăn trưa trên bãi'},'');
+    } else s('10:40','rest',{en:'Lunch, photos, swim only if calm',vi:'Ăn trưa, chụp ảnh, chỉ tắm khi biển êm'},'');
+    s('12:15','stop',{en:'Turn-back time: start climbing up',vi:'Giờ quay đầu: bắt đầu leo lên'},{en:'Even if the plan slipped. The climb up takes 1.5–2 h.',vi:'Kể cả khi trễ kế hoạch. Leo lên mất 1,5–2 giờ.'});
+    s('14:15','hike',{en:'Back at the road',vi:'Về tới đường'},{en:'Message the driver from the viewpoint (section 3), where there is signal.',vi:'Nhắn tài xế từ điểm ngắm (đoạn 3), chỗ có sóng.'});
+    if (ch){
+      s('14:30','ride',{en:'Charter car → Taipei',vi:'Xe thuê → Đài Bắc'},{en:'Back around 17:00, depending on traffic on 國5.',vi:'Về khoảng 17:00, tuỳ kẹt xe trên 國5.'});
+      const veh = n<=4 ? 1 : Math.ceil(n/7), each = n<=4 ? CHARTER4 : CHARTER7;
+      cost.push([{en:'Charter car, '+veh+' vehicle'+(veh>1?'s':'')+' (split)',vi:'Xe thuê, '+veh+' xe (chia)'},veh*each/n,1]);
+    } else {
+      s('14:30','ride',{en:'Taxi → Su\'aoxin (蘇澳新)',vi:'Taxi → Tô Áo Tân (蘇澳新)'},{en:'Booked pickup.',vi:'Xe đã hẹn.'});
+      s('16:09','ride',{en:'Train 區間快 4027 → Taipei 18:28',vi:'Tàu 區間快 4027 → Đài Bắc 18:28'},{en:'NT$232. Earlier if you are fast: 15:14 區間 (arr 18:18). Later: 17:24 自強 281 (arr 19:25, NT$360).',vi:'NT$232. Nhanh thì đi 15:14 區間 (tới 18:18). Trễ thì 17:24 自強 281 (tới 19:25, NT$360).'});
+      cost.push([{en:'Train Taipei ↔ 蘇澳新 (2 × NT$232)',vi:'Tàu Đài Bắc ↔ 蘇澳新 (2 × NT$232)'},464],[{en:'Taxi 蘇澳新 ↔ trailhead, 2 rides (split)',vi:'Taxi 蘇澳新 ↔ điểm xuống, 2 lượt (chia)'},2*TAXI*cars/n,1]);
+    }
+    cost.push([{en:'Work gloves (buy)',vi:'Găng tay bảo hộ (mua)'},100,1]);
+    if (n<2) warns.push({bad:1,m:{en:'Never go alone: the 2022 death was a solo hiker.',vi:'Không bao giờ đi một mình: vụ tử vong năm 2022 là người đi một mình.'}});
+    warns.push({m:{en:'Only for experienced hikers with an experienced leader. Go only after 2+ dry days, with no big waves forecast.',vi:'Chỉ dành cho người có kinh nghiệm, đi cùng người dẫn có kinh nghiệm. Chỉ đi khi đã khô ráo từ 2 ngày trở lên và không có dự báo sóng lớn.'}});
+    if (S.summit) warns.push({bad:1,m:{en:'Summit needs helmet, harness and rope skills. Their cost (rental or a guide) is not in the total.',vi:'Leo đỉnh cần mũ, đai và kỹ năng dây. Tiền thuê đồ hoặc người dẫn chưa tính vào tổng.'}});
+  }
+  const sub = cost.reduce((a,c)=>a+c[1],0);
+  return {st,cost,sub,buf:Math.round(sub*0.1),warns,leave,back,n};
+}
+
+/* ---------- state ---------- */
+const DEF = {mode:'kayak', n:4, slot:'pm', ride:'train', summit:false};
+let S = Object.assign({}, DEF);
+try { const s = JSON.parse(LS.get('wyj-state-v1')||'null'); if (s) S = Object.assign({}, DEF, s); } catch(e){}
+
+function seg(id, opts, key){
+  $(id).innerHTML = Object.entries(opts).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${S[key]===k}">${esc(L(v))}</button>`).join('');
+}
+const MODE = {kayak:{en:'Kayak tour (easy)',vi:'Tour kayak (dễ)'}, hike:{en:'Rope hike (hard)',vi:'Leo dây (khó)'}};
+const SLOT = {am:{en:'09:00',vi:'09:00'}, pm:{en:'13:30',vi:'13:30'}};
+const RIDE = {train:{en:'Train + taxi',vi:'Tàu + taxi'}, charter:{en:'Charter car',vi:'Xe thuê kèm tài xế'}};
+
+function render(){
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  $('lang-en').setAttribute('aria-pressed', lang==='en'); $('lang-vi').setAttribute('aria-pressed', lang==='vi');
+  seg('mode',MODE,'mode'); seg('slot',SLOT,'slot'); seg('ride',RIDE,'ride');
+  $('n').value = S.n; $('summit').checked = S.summit;
+  const isK = S.mode==='kayak';
+  $('ctl-slot').hidden = !isK; $('ctl-ride').hidden = isK; $('ctl-sum').hidden = isK;
+  const P = plan(S);
+  const tot = P.sub + P.buf;
+  const T = (k,v,s,hl) => `<div class="${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $('sum').innerHTML =
+    T(L({en:'Cost per person',vi:'Chi phí/người'}), nt(tot), L({en:'incl. 10% buffer',vi:'gồm 10% dự phòng'}), 1) +
+    T(L({en:'Leave Taipei',vi:'Rời Đài Bắc'}), P.leave, L({en:'Taipei Main',vi:'ga Taipei Main'})) +
+    T(L({en:'Back in Taipei',vi:'Về tới Đài Bắc'}), P.back, L({en:'about',vi:'khoảng'})) +
+    T(L({en:'Season',vi:'Mùa đi'}), isK?L({en:'May–Oct',vi:'T5–T10'}):L({en:'Dry days',vi:'Ngày khô'}), isK?L({en:'no tours in winter',vi:'mùa đông không có tour'}):L({en:'avoid Dec–Feb rain',vi:'tránh mưa T12–T2'})) +
+    T(L({en:'Difficulty',vi:'Độ khó'}), isK?L({en:'Easy',vi:'Dễ'}):L({en:'Very hard',vi:'Rất khó'}), isK?L({en:'beginners OK',vi:'người mới đi được'}):L({en:'ropes, near-vertical rock',vi:'bám dây, vách gần thẳng đứng'})) +
+    T(isK?L({en:'Paddling',vi:'Chèo'}):L({en:'Down and back up',vi:'Xuống rồi leo lên'}), isK?'~9 km':'~370 m', isK?L({en:'out and back, towed one way',vi:'đi về, kéo một chiều'}):L({en:'1–1.5 h down, 1.5–2 h up',vi:'1–1,5 giờ xuống, 1,5–2 giờ lên'}));
+  $('warns').innerHTML = P.warns.map(w=>`<div class="warn-box${w.bad?' bad':''}">${esc(L(w.m))}</div>`).join('');
+  $('tl').innerHTML = P.st.map(x=>`<div class="st"><div class="t">${x.t}</div><div><div class="ti"><span class="tag ${x.tag}">${esc(L(TAG[x.tag]))}</span>${esc(L(x.ti))}</div>${x.no?`<div class="no">${esc(L(x.no))}</div>`:''}</div></div>`).join('');
+  $('tlhint').textContent = L({en:'Train times from the TRA timetable of 9 Dec 2026; check again in the TRA app close to the day. Hike times are planning estimates from hikers\' reports.',vi:'Giờ tàu theo bảng TRA ngày 9/12/2026; kiểm tra lại trên app TRA gần ngày đi. Thời gian leo là ước tính từ các bài của người đã đi.'});
+  $('cost').innerHTML = `<thead><tr><th>${esc(L({en:'Item',vi:'Hạng mục'}))}</th><th class="r">${esc(L({en:'NT$ / person',vi:'NT$ / người'}))}</th></tr></thead><tbody>` +
+    P.cost.map(c=>`<tr><td>${esc(L(c[0]))}${c[2]?' <span class="muted">('+esc(L({en:'estimate',vi:'ước tính'}))+')</span>':''}</td><td class="r">${nt(c[1])}</td></tr>`).join('') +
+    `<tr><td>${esc(L({en:'Buffer 10%',vi:'Dự phòng 10%'}))}</td><td class="r">${nt(P.buf)}</td></tr><tr class="total"><td>${esc(L({en:'Total',vi:'Tổng'}))}</td><td class="r">${nt(tot)}</td></tr></tbody>`;
+  $('costhint').textContent = L(isK
+    ? {en:'Tour price range NT$1,790–2,000 (SUP from NT$1,700). Taxis split '+Math.min(4,P.n)+' per car. Food not included.',vi:'Giá tour NT$1.790–2.000 (SUP từ NT$1.700). Taxi chia '+Math.min(4,P.n)+' người/xe. Chưa tính ăn uống.'}
+    : {en:'Taxi about NT$350–450 per car each way; charter NT$4,667–6,000 for a sedan, more for a 7-seater. Not included: food, helmet/harness rental, a paid guide.',vi:'Taxi khoảng NT$350–450/xe mỗi chiều; xe thuê NT$4.667–6.000 cho xe 4 chỗ, xe 7 chỗ đắt hơn. Chưa tính: ăn uống, thuê mũ/đai, người dẫn có trả phí.'});
+  $('modes').innerHTML = `<thead><tr><th>${esc(L({en:'Leg',vi:'Chặng'}))}</th><th>${esc(L({en:'How',vi:'Cách đi'}))}</th><th class="r">NT$</th></tr></thead><tbody>` + [
+    [{en:'Taipei → Su\'aoxin 蘇澳新',vi:'Đài Bắc → 蘇澳新'},{en:'TRA, 27 trains a day, 1 h 40 – 3 h',vi:'Tàu TRA, 27 chuyến/ngày, 1 giờ 40 – 3 giờ'},'232–360'],
+    [{en:'Taipei → Dong\'ao 東澳',vi:'Đài Bắc → 東澳'},{en:'TRA direct, 7 a day, first 10:05',vi:'Tàu thẳng, 7 chuyến/ngày, sớm nhất 10:05'},'252–391'],
+    [{en:'Taipei → Su\'ao 蘇澳',vi:'Đài Bắc → 蘇澳'},{en:'Bus 國光 1879 from Nangang, ~2 h',vi:'Bus 國光 1879 từ Nam Cảng, ~2 giờ'},'153–227'],
+    [{en:'蘇澳新 → trailhead',vi:'蘇澳新 → điểm xuống'},{en:'Taxi, ~20 min, book the return',vi:'Taxi, ~20 phút, hẹn chiều về'},'350–450 / car'],
+    [{en:'蘇澳新 → 東澳',vi:'蘇澳新 → 東澳'},{en:'Taxi ~20 min, or bus 122 (~6 a day)',vi:'Taxi ~20 phút, hoặc bus 122 (~6 chuyến/ngày)'},'~400 / car'],
+    [{en:'Whole day',vi:'Cả ngày'},{en:'Charter car with driver from Taipei',vi:'Xe thuê kèm tài xế từ Đài Bắc'},'4,667–6,000+'],
+    [{en:'Scooter / self-drive',vi:'Xe máy / tự lái'},{en:'Needs a Taiwan-valid licence: not for us',vi:'Cần bằng lái hợp lệ ở Đài Loan: nhóm mình không đi được'},'—']
+  ].map(r=>`<tr><td>${esc(L(r[0]))}</td><td>${esc(L(r[1]))}</td><td class="r">${esc(r[2])}</td></tr>`).join('') + '</tbody>';
+  const SEC = isK ? KAYAK : HIKE;
+  $('sec-title').textContent = L(isK ? {en:'Kayak route, section by section',vi:'Tuyến kayak, từng đoạn'} : {en:'The climb, section by section',vi:'Đường leo, từng đoạn'});
+  const RISK = {1:{en:'Low risk',vi:'Ít rủi ro'},2:{en:'Take care',vi:'Cẩn thận'},3:{en:'Dangerous',vi:'Nguy hiểm'},4:{en:'Climbers only',vi:'Chỉ dân leo núi'}};
+  $('cards').innerHTML = SEC.map((c,i)=>`<article class="card" id="card-${i}">${scene(c.pic)}<div class="body"><h3>${isK?'ABCDE'[i]:i+1} · ${esc(L(c.name))}</h3><div class="meta"><span class="risk r${c.r}">${esc(L(RISK[c.r]))}</span><span class="num">${esc(c.el)}</span><span>· ${esc(L(c.time))}</span></div><p style="font-size:14px">${esc(L(c.d))}</p><div class="ph"><span class="muted" style="align-self:center">${esc(L({en:'Real photos:',vi:'Ảnh thật:'}))}</span>${c.src.map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)} ↗</a>`).join('')}<a href="${gi(c.q)}" target="_blank" rel="noopener">Google Images ↗</a></div></div></article>`).join('');
+  // season strip
+  const M = lang==='vi' ? ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'] : ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const ROWS = [
+    [{en:'Kayak tours',vi:'Tour kayak'},[5,6,7,8,9,10],'var(--sea)'],
+    [{en:'NE monsoon, rain',vi:'Gió mùa ĐB, mưa'},[1,2,3,10,11,12],'var(--warn)'],
+    [{en:'Typhoons',vi:'Bão'},[7,8,9,10],'var(--bad)'],
+    [{en:'Best for the hike',vi:'Hợp để leo'},[4,5,6,9,10],'var(--ok)']
+  ];
+  const nowM = new Date().getMonth()+1;
+  $('season').innerHTML = '<span></span>' + M.map((m,i)=>`<span class="m">${m}</span>`).join('') +
+    ROWS.map(r=>`<span class="rl">${esc(L(r[0]))}</span>` + M.map((_,i)=>`<span class="c${r[1].includes(i+1)?' on':''}${i+1===nowM?' now':''}" style="${r[1].includes(i+1)?'background:'+r[2]:''}" title="${esc(L(r[0]))}"></span>`).join('')).join('');
+  // packing
+  const PK = isK ? [
+    {en:'Swimwear or quick-dry clothes',vi:'Đồ bơi hoặc đồ mau khô'},{en:'Water shoes (often provided)',vi:'Giày lội nước (thường được phát)'},{en:'Sunscreen, hat, sunglasses with strap',vi:'Kem chống nắng, mũ, kính có dây'},{en:'Dry bag + waterproof phone pouch',vi:'Túi khô + túi chống nước cho điện thoại'},{en:'Change of clothes + towel',vi:'Đồ thay + khăn'},{en:'Seasickness pill',vi:'Thuốc chống say sóng'},{en:'1 L water + snack',vi:'1 L nước + đồ ăn nhẹ'},{en:'EasyCard topped up',vi:'EasyCard nạp đủ tiền'}
+  ] : [
+    {en:'Work gloves (rope burn, sharp rock)',vi:'Găng tay bảo hộ (dây, đá sắc)'},{en:'Knee pads',vi:'Bó gối'},{en:'Shoes with sticky rubber soles',vi:'Giày đế cao su bám tốt'},{en:'2 L water per person',vi:'2 L nước mỗi người'},{en:'Lunch and salty snacks',vi:'Đồ ăn trưa và đồ ăn mặn'},{en:'Helmet (essential for the summit)',vi:'Mũ bảo hiểm (bắt buộc nếu leo đỉnh)'},{en:'Harness, sling, carabiners (summit)',vi:'Đai, dây sling, khoá (nếu leo đỉnh)'},{en:'Headlamp',vi:'Đèn đội đầu'},{en:'First-aid kit, elastic bandage',vi:'Túi sơ cứu, băng thun'},{en:'Power bank + offline map (GPX)',vi:'Sạc dự phòng + bản đồ offline (GPX)'},{en:'Dry bag; swimwear if wading',vi:'Túi khô; đồ bơi nếu phải lội'},{en:'Light rain jacket',vi:'Áo mưa mỏng'}
+  ];
+  let ticks = {}; try { ticks = JSON.parse(LS.get('wyj-pack-'+S.mode)||'{}')||{}; } catch(e){}
+  $('pack').innerHTML = PK.map((p,i)=>`<label><input type="checkbox" data-i="${i}" ${ticks[i]?'checked':''}><span>${esc(L(p))}</span></label>`).join('');
+  $('pack').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{ticks[c.dataset.i]=c.checked; LS.set('wyj-pack-'+S.mode, JSON.stringify(ticks));}));
+  const RU = isK ? [
+    {en:'Life jacket on the whole time, also on the beach if you swim.',vi:'Mặc áo phao suốt, kể cả khi tắm ở bãi.'},{en:'The guide decides about the sea caves: no arguing.',vi:'Hướng dẫn viên quyết định vào hang hay không: không cãi.'},{en:'Stay off the cape rocks: the summit climb is not part of the tour.',vi:'Không trèo lên đá mũi: leo đỉnh không nằm trong tour.'},{en:'Emergency: 119 (fire/rescue) or 112, coast guard 118.',vi:'Khẩn cấp: 119 (cứu hộ) hoặc 112, tuần duyên 118.'}
+  ] : [
+    {en:'Never alone; minimum 2, ideally with someone who has done it.',vi:'Không đi một mình; tối thiểu 2 người, tốt nhất có người đã từng đi.'},{en:'Go only after 2+ dry days. Turn back at the first sign of rain.',vi:'Chỉ đi khi đã khô 2 ngày trở lên. Có dấu hiệu mưa là quay về.'},{en:'Pull-test every rope; one person per rope section.',vi:'Giật thử từng dây; mỗi đoạn dây một người.'},{en:'Start climbing up by 12:15 at the latest, whatever happens.',vi:'Bắt đầu leo lên muộn nhất 12:15, dù thế nào.'},{en:'Leave the beach at least 2 h before high tide; big waves = no summit.',vi:'Rời bãi ít nhất 2 giờ trước nước lớn; sóng to = không leo đỉnh.'},{en:'Emergency: 119 or 112. Note the km marker on the road for rescuers.',vi:'Khẩn cấp: 119 hoặc 112. Ghi nhớ cột km trên đường để báo cứu hộ.'}
+  ];
+  $('rules').innerHTML = RU.map(r=>`<li>${esc(L(r))}</li>`).join('');
+  const TD = isK ? [
+    {en:'Book the tour 1–2 weeks ahead (LINE the operator); ask the meeting point and the minimum group size.',vi:'Đặt tour trước 1–2 tuần (nhắn LINE cho hãng); hỏi điểm tập trung và số người tối thiểu.'},{en:'Check Klook/KKday prices in NT$ and compare with booking direct.',vi:'Xem giá NT$ trên Klook/KKday và so với đặt trực tiếp.'},{en:'Morning tour: book the 自強 seat home in the TRA app (opens 28 days ahead).',vi:'Tour sáng: đặt ghế 自強 chiều về trên app TRA (mở bán trước 28 ngày).'},{en:'Night before: check the sea forecast; operators cancel in swell.',vi:'Tối hôm trước: xem dự báo sóng; có sóng lừng là hãng huỷ.'}
+  ] : [
+    {en:'Find an experienced leader or join a hiking club trip (ask in 健行筆記 or Facebook hiking groups).',vi:'Tìm người dẫn có kinh nghiệm hoặc đi theo đoàn của câu lạc bộ leo núi (hỏi trên 健行筆記 hoặc nhóm Facebook leo núi).'},{en:'Pick a date: low tide around 11:00–12:30, no rain the 2 days before.',vi:'Chọn ngày: nước ròng khoảng 11:00–12:30, 2 ngày trước đó không mưa.'},{en:'Download the GPX into Hikingbook/健行筆記 for offline use.',vi:'Tải GPX vào Hikingbook/健行筆記 để dùng offline.'},{en:'Night before: road status 台9丁 on 168.thb.gov.tw (or call 03-9962683).',vi:'Tối hôm trước: xem tình trạng đường 台9丁 trên 168.thb.gov.tw (hoặc gọi 03-9962683).'},{en:'Morning: arrange the taxi both ways at 蘇澳新 before you leave the station.',vi:'Sáng hôm đi: hẹn taxi cả hai chiều ở 蘇澳新 trước khi rời ga.'}
+  ];
+  $('todo').innerHTML = TD.map(r=>`<li>${esc(L(r))}</li>`).join('') + (isK?'':`<li><a href="https://hiking.biji.co/index.php?q=trail&act=gpx_detail&id=113699" target="_blank" rel="noopener">GPX (健行筆記)</a> · <a href="https://168.thb.gov.tw/" target="_blank" rel="noopener">168.thb.gov.tw</a></li>`);
+  const PL = [
+    [{en:'Wuyanjiao cape',vi:'Mũi Wuyanjiao'},'烏岩角','24.53438,121.87534'],
+    [{en:'Trailhead (approx.)',vi:'Điểm xuống (ước chừng)'},'台9丁 10.8K','烏岩角登山口'],
+    [{en:'Su\'aoxin station',vi:'Ga Tô Áo Tân'},'蘇澳新車站','24.60860,121.82748'],
+    [{en:'Dong\'ao station',vi:'Ga Đông Áo'},'東澳車站','24.51835,121.83080'],
+    [{en:'Fenniaolin harbour',vi:'Cảng Phấn Điểu Lâm'},'粉鳥林漁港','24.49794,121.84276']
+  ];
+  $('places').innerHTML = PL.map(p=>`<a href="${gm(p[2])}" target="_blank" rel="noopener">${esc(L(p[0]))} ${esc(p[1])} ↗</a>`).join('') +
+    `<a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('台北車站')}&destination=${encodeURIComponent(isK?'東澳車站':'蘇澳新車站')}&travelmode=transit" target="_blank" rel="noopener">${esc(L({en:'Directions from Taipei Main',vi:'Chỉ đường từ ga Taipei Main'}))} ↗</a>`;
+  hero();
+  LS.set('wyj-state-v1', JSON.stringify(S));
+}
+
+/* ---------- events ---------- */
+const bindSeg = (id,key) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; S[key]=b.dataset.k; render(); });
+bindSeg('mode','mode'); bindSeg('slot','slot'); bindSeg('ride','ride');
+$('n').addEventListener('change', () => { S.n = Math.max(1, Math.min(20, parseInt($('n').value,10)||1)); render(); });
+$('summit').addEventListener('change', () => { S.summit = $('summit').checked; render(); });
+$('lang-en').addEventListener('click', () => { lang='en'; LS.set('wyj-lang','en'); render(); });
+$('lang-vi').addEventListener('click', () => { lang='vi'; LS.set('wyj-lang','vi'); render(); });
+render();
+}
+</script>
+</body>
+</html>

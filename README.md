@@ -4,6 +4,7 @@ Static site: one home page listing the trips, one page per trip. No build step.
 
 ```
 index.html                    home (list of plans)
+2026-12-wuyanjiao/            Wuyanjiao cape (kayak or rope hike), idea
 2026-12-matcha-yilan/         Matcha Mountain + Luodong night market, 5 Dec 2026
 2026-11-hehuan/               Hehuanshan sunrise, 21–22 Nov 2026
 render.yaml                   Render static-site config
